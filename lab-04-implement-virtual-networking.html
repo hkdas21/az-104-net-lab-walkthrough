@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y2DWc3aRouXdTGW6Tda5Uf6Tm6j5UtzuwcNXi8jnjXE='; style-src 'sha256-Bh5T9nnMggQJJEfqOPrfVnCeTZziQNfLDmfazleSl5Y='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="generator" content="mtt-lab-walkthrough; created with AI assistance, reviewed by the trainer">
+<title>Lab 04: Implement virtual networking · AZ-104</title>
+<style>/* mtt-lab-walkthrough styles. Colours come only from the theme tokens the builder writes from the
+   official brand kit (animation-studio brands/kits.json); every text/background pair is contrast-checked. */
+:root{--bg:#F4F3F5;--surface:#FFFFFF;--text:#091F2C;--muted:#454142;--line:#D7D2CB;--link:#2A446F;--accent:#0078D4;--on-accent:#FFFFFF;--focus:#0078D4;--head-bg:#091F2C;--head-text:#FFFFFF;--head-chip:#2A446F;--info-bg:#8DC8E8;--info-text:#091F2C;--ok-bg:#D4EC8E;--ok-text:#091F2C;--warn-bg:#FFE399;--warn-text:#091F2C;--code-bg:#E8E6DF;--code-text:#091F2C;--stage-bg:#091F2C;--stage-text:#FFFFFF;--cap-bg:#2A446F;--cap-text:#FFFFFF;--ctl-bg:#FFFFFF;--ctl-text:#091F2C;--ctl-line:#D7D2CB;--ring:#C03BC4;--ring-halo:#D59ED7;--sc-bg:#FFFFFF;--sc-text:#091F2C;--sc-muted:#454142;--sc-chrome:#F4F3F5;--sc-card:#FFFFFF;--sc-line:#D7D2CB;--sc-line-strong:#8C8279;--sc-bar:#2A446F;--sc-bar-text:#FFFFFF;--sc-accent:#0078D4;--sc-on-accent:#FFFFFF;--sc-sel:#8DC8E8;--sc-user:#8DC8E8;--sc-note:#FFE399;--sc-ok-bg:#D4EC8E;--sc-ok-text:#091F2C;--sc-term-bg:#091F2C;--sc-term-text:#FFFFFF;--sc-term-line:#454142;--sc-dim:rgba(9,31,44,.45);--font:"Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;--font-head:"Segoe UI Semibold", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;--font-mono:"Cascadia Code", Consolas, "Courier New", monospace;}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5}
+a{color:var(--link);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.lw-skip{position:absolute;left:-9999px;top:0;background:var(--head-bg);color:var(--head-text);padding:8px 12px;z-index:100}
+.lw-skip:focus{left:8px;top:8px}
+.lw-offscreen{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lw-hidden{display:none!important}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:600;line-height:1.25;margin:0 0 .4em}
+code,pre,kbd{font-family:var(--font-mono)}
+.lw-logo{height:30px;width:auto;display:block}
+/* top bar */
+.lw-top{position:sticky;top:0;z-index:30;background:var(--head-bg);color:var(--head-text);display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 24px}
+.lw-top a{color:var(--head-text)}
+.lw-top h1{font-size:1.1rem;margin:0}
+.lw-top .lw-meta{font-size:.875rem;color:var(--head-text);opacity:1}
+.lw-top .lw-grow{flex:1}
+.lw-modes{display:flex;gap:4px;background:var(--head-chip);border-radius:999px;padding:3px}
+.lw-modes button{border:0;background:transparent;color:var(--head-text);padding:6px 14px;border-radius:999px;font:inherit;font-size:.875rem;cursor:pointer}
+.lw-modes button[aria-pressed=true]{background:var(--surface);color:var(--text);font-weight:600}
+.lw-homelink{font-size:.875rem;font-weight:600}
+/* learner guide */
+main.lw-guide{max-width:960px;margin:0 auto;padding:24px 24px 64px}
+.lw-hero{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:24px}
+.lw-hero .lw-kicker{font-size:.875rem;color:var(--muted);margin:0 0 4px}
+.lw-hero h2{font-size:1.75rem}
+.lw-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;padding:0;list-style:none}
+.lw-flow li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.875rem}
+.lw-flow li+li:before{content:"→ ";color:var(--muted)}
+.lw-progressrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+progress{width:220px;height:12px;accent-color:var(--accent)}
+.lw-toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.lw-toc a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--bg);font-size:.875rem;text-decoration:none}
+section.lw-s{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:0 0 20px;scroll-margin-top:72px}
+section.lw-s h2{font-size:1.35rem}
+.lw-exhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.lw-exmeta{color:var(--muted);font-size:.9rem}
+.lw-btn-ghost,.lw-watch,button.lw-copy,#lw-reset{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);color:var(--link);background:var(--bg);border-radius:6px;padding:4px 12px;font:inherit;font-size:.875rem;font-weight:600;text-decoration:none;cursor:pointer}
+.lw-watch{margin-left:auto}
+.lw-what,.lw-why,.lw-know,.lw-watchout,.lw-safe{border-radius:8px;padding:12px 16px;margin:12px 0}
+.lw-what{background:var(--bg);border:1px solid var(--line)}
+.lw-why{background:var(--info-bg);color:var(--info-text)}
+.lw-know{background:var(--ok-bg);color:var(--ok-text)}
+.lw-watchout{background:var(--warn-bg);color:var(--warn-text)}
+.lw-safe{background:var(--bg);border:2px solid var(--accent)}
+.lw-why a,.lw-know a,.lw-watchout a{color:inherit;font-weight:600}
+.lw-label{display:block;font-weight:700;font-size:.8rem;letter-spacing:.02em;margin-bottom:2px}
+ol.lw-steps{list-style:none;padding:0;margin:8px 0;counter-reset:st}
+ol.lw-steps>li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+ol.lw-steps>li:first-child{border-top:0}
+ol.lw-steps input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.lw-stepnum:before{content:counter(st) ". ";font-weight:700}
+.lw-fields{border-collapse:collapse;margin:6px 0;font-size:.9rem}
+.lw-fields th,.lw-fields td{border:1px solid var(--line);padding:4px 10px;text-align:left;vertical-align:top}
+.lw-fields th{background:var(--bg);font-weight:600}
+.lw-copybox{display:flex;gap:8px;align-items:flex-start;background:var(--code-bg);color:var(--code-text);border-radius:8px;padding:8px 10px;margin:6px 0}
+.lw-copybox pre{margin:0;flex:1;white-space:pre-wrap;word-break:break-word;font-size:.85rem}
+.lw-copybox button.lw-copy{background:var(--surface);color:var(--link)}
+.lw-badge{display:inline-block;font-size:.75rem;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-left:6px}
+table.lw-t2{border-collapse:collapse;width:100%;font-size:.92rem}
+table.lw-t2 th,table.lw-t2 td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.lw-t2 th{background:var(--bg)}
+.lw-appendix pre{background:var(--code-bg);color:var(--code-text);padding:12px;border-radius:8px;white-space:pre-wrap;font-size:.85rem}
+.lw-diff-add{font-weight:600}
+footer.lw-foot{max-width:960px;margin:0 auto;padding:16px 24px 48px;color:var(--muted);font-size:.875rem}
+footer.lw-foot p{margin:.4em 0}
+.lw-ai{font-weight:600;color:var(--text)}
+/* presenter */
+#lw-presenter{display:none}
+body.mode-presenter{overflow:hidden;background:var(--stage-bg)}
+body.mode-presenter .lw-top,body.mode-presenter main.lw-guide,body.mode-presenter footer.lw-foot,body.mode-presenter .lw-skip{display:none}
+body.mode-presenter #lw-presenter{display:flex;position:fixed;inset:0;flex-direction:column;align-items:center;gap:8px;padding:12px;background:var(--stage-bg);color:var(--stage-text);z-index:40}
+#lw-presenter:fullscreen{background:var(--stage-bg)}
+#lw-stagebox{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.35);flex:none}
+#lw-stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--sc-bg);color:var(--sc-text);overflow:hidden;font-family:var(--font)}
+#lw-scene{position:absolute;inset:0}
+#lw-cursor{position:absolute;left:0;top:0;width:34px;height:34px;z-index:20;opacity:0;pointer-events:none;transform:translate(800px,450px)}
+#lw-cursor.is-on{opacity:1}
+#lw-ring{position:absolute;z-index:15;border:4px solid var(--ring);border-radius:10px;opacity:0;pointer-events:none;box-shadow:0 0 0 4px var(--ring-halo)}
+#lw-ring.is-on{opacity:1;animation:lw-pulse 1.6s ease-in-out infinite}
+@keyframes lw-pulse{50%{box-shadow:0 0 0 10px var(--ring-halo)}}
+.lw-ripple{position:absolute;z-index:19;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid var(--ring);pointer-events:none;animation:lw-rip .6s ease-out forwards}
+@keyframes lw-rip{to{transform:scale(4);opacity:0}}
+.lw-caption{width:100%;max-width:1600px;height:124px;flex:none;display:flex;gap:16px;background:var(--cap-bg);color:var(--cap-text);border-radius:10px;padding:10px 16px;overflow:auto}
+.lw-caption .lw-captext{flex:1;min-width:0}
+#lw-cap-step{font-size:.8rem;font-weight:700;margin:0;color:var(--cap-text)}
+#lw-cap-title{font-size:1.15rem;font-weight:600;margin:2px 0;font-family:var(--font-head)}
+#lw-cap-sub{font-size:.95rem;margin:0}
+#lw-cap-copy{flex:0 1 40%;display:flex;flex-direction:column;gap:4px;background:var(--code-bg);color:var(--code-text);border-radius:8px;padding:6px 10px}
+#lw-cap-copy b{font-size:.75rem}
+#lw-cap-copytext{margin:0;font-size:.8rem;white-space:pre-wrap;overflow:auto;max-height:64px}
+.lw-controls{width:100%;max-width:1600px;height:56px;flex:none;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto}
+.lw-controls button,.lw-controls select,.lw-controls a{font:inherit;font-size:.875rem;border:1px solid var(--ctl-line);background:var(--ctl-bg);color:var(--ctl-text);border-radius:6px;padding:6px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.lw-controls button[disabled]{opacity:.55;cursor:default}
+.lw-controls .lw-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.lw-controls .lw-keys{font-size:.8rem;color:var(--stage-text);margin-left:auto;white-space:nowrap}
+#lw-jump{max-width:260px;text-overflow:ellipsis}
+@media (max-width:1366px){.lw-controls .lw-keys{display:none}}
+@media (max-width:1100px){#lw-jump{max-width:200px}.lw-controls button,.lw-controls select,.lw-controls a{padding:6px 8px}}
+.lw-controls label{font-size:.8rem;color:var(--stage-text)}
+/* scenes: simplified recreations (generic, labelled) */
+.lw-app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--sc-bg);font-size:20px}
+.lw-browser{height:40px;flex:none;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--sc-chrome);border-bottom:1px solid var(--sc-line)}
+.lw-dots i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sc-line);margin-right:6px}
+.lw-url{flex:1;max-width:760px;background:var(--sc-bg);border:1px solid var(--sc-line);border-radius:999px;padding:2px 16px;font-size:16px;color:var(--sc-muted)}
+.lw-appbar{height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--sc-bar);color:var(--sc-bar-text)}
+.lw-appmark{width:26px;height:26px;border-radius:7px;background:var(--sc-bar-text);opacity:.85}
+.lw-appname{font-weight:600;font-size:22px}
+.lw-appbar-right{margin-left:auto}
+.lw-body{flex:1;display:flex;min-height:0;position:relative}
+.lw-nav{width:150px;flex:none;background:var(--sc-chrome);border-right:1px solid var(--sc-line);padding:12px 8px;display:flex;flex-direction:column;gap:4px}
+.lw-navitem{display:block;padding:10px 12px;border-radius:8px;font-size:18px}
+.lw-navitem.is-active{background:var(--sc-sel);font-weight:600}
+.lw-side{width:360px;flex:none;border-right:1px solid var(--sc-line);padding:16px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.lw-side--narrow{width:250px}
+.lw-main{flex:1;min-width:0;display:flex;flex-direction:column;padding:16px 24px;gap:10px;position:relative}
+.lw-scroll{flex:1;min-height:0;overflow:auto;padding-right:6px}
+.lw-pagehead{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.lw-pagehead h3{font-size:28px;margin:0}
+.lw-pagehead--azure h3{font-size:30px}
+.lw-crumb{margin:0;font-size:16px;color:var(--sc-muted)}
+.lw-grow{flex:1}
+.lw-muted{color:var(--sc-muted);margin:0}
+.lw-tabs{display:flex;gap:4px;border-bottom:2px solid var(--sc-line);flex:none}
+.lw-tab{padding:8px 16px;font-size:18px;border-bottom:4px solid transparent;margin-bottom:-2px}
+.lw-tab.is-active{border-bottom-color:var(--sc-accent);font-weight:600}
+.lw-tabpanel{display:none}.lw-tabpanel.is-active{display:block}
+.lw-sec{border:1px solid var(--sc-line);border-radius:10px;padding:14px 18px;margin:0 0 14px;background:var(--sc-card)}
+.lw-sechead{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.lw-sec h4,.lw-sechead h4{font-size:21px;margin:0 0 6px}
+.lw-sectitle{display:block}
+.lw-empty{color:var(--sc-muted);margin:4px 0}
+.lw-note{background:var(--sc-note);border-radius:8px;padding:8px 12px;font-size:17px;margin:6px 0}
+.lw-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;border:1px solid var(--sc-line-strong);border-radius:6px;background:var(--sc-card);font-size:18px;white-space:nowrap}
+.lw-btn--primary{background:var(--sc-accent);border-color:var(--sc-accent);color:var(--sc-on-accent);font-weight:600}
+.lw-icon{min-width:40px;font-weight:700}
+.lw-btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.lw-form{display:flex;flex-direction:column;gap:10px;margin:6px 0}
+.lw-field{display:grid;grid-template-columns:300px 1fr;align-items:start;gap:4px 14px}
+.lw-field-label{font-size:18px;font-weight:600;padding-top:6px}
+.lw-input{display:block;min-height:40px;border:1px solid var(--sc-line-strong);border-radius:6px;padding:6px 12px;background:var(--sc-bg);font-size:18px;white-space:pre-wrap;word-break:break-word}
+.lw-input:empty:before{content:attr(data-placeholder);color:var(--sc-muted)}
+.lw-input--textarea{min-height:110px}
+.lw-input--select:after{content:" ▾";color:var(--sc-muted)}
+.lw-input--toggle{display:inline-block;justify-self:start;min-width:90px;border-radius:999px;text-align:center}
+.lw-field.is-on .lw-input--toggle{background:var(--sc-accent);color:var(--sc-on-accent);border-color:var(--sc-accent)}
+.lw-input.is-typing:after{content:"|";animation:lw-blink 1s steps(1) infinite}
+@keyframes lw-blink{50%{opacity:0}}
+.lw-fill,.lw-help{grid-column:2;font-size:16px;color:var(--sc-muted)}
+.lw-fill b{color:var(--sc-text)}
+.lw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lw-list>li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--sc-line);border-radius:8px;background:var(--sc-card);font-size:18px;flex-wrap:wrap}
+.lw-list>li.is-active{background:var(--sc-sel)}
+.lw-list>li>span{color:var(--sc-muted);flex:1 1 100%;font-size:16px}
+.lw-list>li>em{font-style:normal;font-size:15px;border:1px solid var(--sc-line);border-radius:999px;padding:0 8px;color:var(--sc-muted)}
+.lw-list>li>.lw-btn{margin-left:auto}
+.lw-list .lw-group{border:0;background:transparent;padding:8px 4px 0;font-size:15px;font-weight:700;color:var(--sc-muted)}
+.lw-agents>li{flex-wrap:nowrap}.lw-agents>li>span{display:none}
+.lw-avatar{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--sc-sel);font-weight:700}
+.lw-status{font-style:normal;font-size:15px;background:var(--sc-ok-bg);color:var(--sc-ok-text);border-radius:999px;padding:1px 10px}
+.lw-steps>li{padding:6px 10px}
+.lw-tiles{display:flex;flex-wrap:wrap;gap:12px}
+.lw-tile{display:flex;flex-direction:column;gap:6px;align-items:flex-start;justify-content:center;width:200px;min-height:96px;border:1px solid var(--sc-line);border-radius:10px;padding:12px;background:var(--sc-card);font-size:18px}
+.lw-tile b{font-size:22px}
+.lw-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.lw-chip{border:1px solid var(--sc-line-strong);border-radius:999px;padding:4px 14px;font-size:17px}
+.lw-chip.is-active{background:var(--sc-sel);font-weight:600}
+.lw-search{display:block}
+.lw-search--top{width:620px}
+.lw-search--top .lw-input{border-radius:999px;min-height:36px;padding:4px 16px;font-size:16px;color:var(--sc-text)}
+.lw-dim{position:absolute;inset:0;background:var(--sc-dim)}
+.lw-modal{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:920px;max-height:740px;overflow:hidden;background:var(--sc-bg);border-radius:12px;padding:20px 24px;box-shadow:0 8px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:8px}
+.lw-options>li{cursor:default}
+.lw-msgs{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px}
+.lw-msg{display:flex;flex-direction:column;max-width:86%}
+.lw-msg--user{align-self:flex-end;align-items:flex-end}
+.lw-msg--system{align-self:center;max-width:94%}
+.lw-bubble{display:inline-block;border-radius:12px;padding:10px 14px;font-size:18px;background:var(--sc-card);border:1px solid var(--sc-line);white-space:pre-wrap}
+.lw-msg--user .lw-bubble{background:var(--sc-user);border-color:var(--sc-user)}
+.lw-msg--system .lw-bubble{background:var(--sc-note);border:0;font-size:16px}
+.lw-card{display:block;border:1px solid var(--sc-line-strong);border-radius:10px;padding:12px 14px;background:var(--sc-card);margin-top:6px}
+.lw-card p{margin:4px 0;font-size:17px}
+.lw-composer{display:flex;gap:8px;align-items:stretch;flex:none}
+.lw-compose-input{flex:1}
+.lw-compose-input .lw-input{min-height:46px}
+.lw-testpane{width:500px;flex:none;border-left:1px solid var(--sc-line);padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:var(--sc-chrome)}
+.lw-activity{border-top:1px solid var(--sc-line);padding-top:6px;flex:none;max-height:240px;overflow:auto}
+.lw-activity h5{margin:0 0 4px;font-size:17px}
+.lw-chatmain{max-width:none}
+.lw-panel{width:520px;flex:none;border-left:1px solid var(--sc-line);padding:16px 20px;background:var(--sc-bg);overflow:auto;box-shadow:-6px 0 18px rgba(0,0,0,.12)}
+.lw-panel h4{font-size:22px}
+.lw-panel .lw-field{grid-template-columns:1fr;gap:2px}
+.lw-panel .lw-form{gap:6px}
+.lw-panel .lw-field-label{font-size:16px;padding-top:0}
+.lw-panel .lw-input{min-height:34px;padding:4px 10px;font-size:17px}
+.lw-panel .lw-input--textarea{min-height:90px}
+.lw-panel .lw-fill,.lw-panel .lw-help{grid-column:1}
+.lw-table{border-collapse:collapse;width:100%;font-size:17px;margin:8px 0}
+.lw-table th,.lw-table td{border-bottom:1px solid var(--sc-line);padding:8px 10px;text-align:left}
+.lw-table th{color:var(--sc-muted);font-weight:600}
+.lw-cmdbar{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--sc-line);padding-bottom:8px}
+.lw-essentials{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin:6px 0 12px}
+.lw-essentials dt{color:var(--sc-muted);font-size:16px}.lw-essentials dd{margin:0;font-size:18px}
+.lw-wiztabs .lw-tab{font-size:17px}
+.lw-wizfoot{display:flex;gap:10px;border-top:1px solid var(--sc-line);padding-top:10px;flex:none}
+.lw-banner{display:block;background:var(--sc-ok-bg);color:var(--sc-ok-text);border-radius:6px;padding:8px 12px;font-weight:600;margin:6px 0}
+.lw-summary{display:grid;grid-template-columns:320px 1fr;gap:4px 16px;font-size:17px}
+.lw-summary dt{color:var(--sc-muted)}.lw-summary dd{margin:0}
+.lw-toast{position:absolute;right:20px;top:110px;z-index:12;width:440px;background:var(--sc-bg);border:1px solid var(--sc-line-strong);border-left:6px solid var(--sc-accent);border-radius:8px;padding:12px 16px;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.lw-shell{height:330px;flex:none;background:var(--sc-term-bg);color:var(--sc-term-text);border-radius:8px;display:flex;flex-direction:column;font-family:var(--font-mono)}
+.lw-shellhead{padding:6px 12px;font-size:15px;border-bottom:1px solid var(--sc-term-line)}
+.lw-shellbody{flex:1;overflow:auto;padding:8px 12px;font-size:17px}
+.lw-line{white-space:pre-wrap;word-break:break-all}
+.lw-line--cmd:before{content:"$ "}
+.lw-shellinput:before{content:none}
+.lw-shellinput{display:flex;gap:6px}
+.lw-shellinput .lw-input{border:0;background:transparent;color:inherit;min-height:0;padding:0;font-family:var(--font-mono)}
+.lw-canvas{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:16px}
+.lw-flowcard{display:flex;flex-direction:column;width:520px;border:1px solid var(--sc-line-strong);border-left:8px solid var(--sc-accent);border-radius:8px;padding:10px 14px;background:var(--sc-card)}
+.lw-flowcard em{font-style:normal;font-size:15px;color:var(--sc-muted)}
+.lw-flowcard b{font-size:19px}
+.lw-connector{width:2px;height:28px;background:var(--sc-line-strong)}
+.lw-addaction{display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;border:1px solid var(--sc-line-strong);background:var(--sc-bg);font-size:24px}
+.lw-grid{border-collapse:collapse;font-size:17px}
+.lw-grid th{background:var(--sc-chrome);color:var(--sc-muted);font-weight:600;border:1px solid var(--sc-line);padding:4px 10px;min-width:44px}
+.lw-grid td{border:1px solid var(--sc-line);padding:6px 10px;min-width:150px}
+.lw-grid td.lw-hdr{font-weight:700}
+.lw-formula{display:flex;gap:10px;align-items:center}
+.lw-formula em{font-style:italic;color:var(--sc-muted)}
+.lw-formula .lw-input{flex:1;min-height:34px}
+.lw-sheets{display:flex;gap:6px;border-top:1px solid var(--sc-line);padding-top:6px}
+.lw-sheet{padding:4px 14px;border-radius:4px;font-size:16px}.lw-sheet.is-active{background:var(--sc-sel);font-weight:600}
+.lw-mail>li{flex-direction:column;align-items:flex-start;gap:2px}.lw-mail>li>em{border:0;padding:0}
+.lw-reading{padding:8px 12px}
+.lw-body-text{font-family:var(--font);font-size:18px;white-space:pre-wrap}
+.lw-explorer h5{margin:0 0 6px;font-size:16px;color:var(--sc-muted)}
+.lw-editor{padding:0}
+.lw-edtab{padding:8px 16px;background:var(--sc-chrome);border-bottom:1px solid var(--sc-line);font-size:16px}
+.lw-code{font-family:var(--font-mono);font-size:17px;padding:8px 0;background:var(--sc-bg)}
+.lw-codeline{display:flex;gap:16px;padding:1px 16px}
+.lw-codeline em{font-style:normal;color:var(--sc-muted);width:36px;text-align:right;flex:none}
+.lw-codeline .lw-input{border:0;padding:0;min-height:0;background:transparent;font-family:var(--font-mono);font-size:17px}
+.lw-files>li>span{flex:1 1 auto}
+.lw-split{display:flex;flex:1;min-height:0;gap:12px}
+.lw-menu{position:absolute;z-index:18;background:var(--sc-bg);border:1px solid var(--sc-line-strong);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:6px;display:flex;flex-direction:column}
+.lw-menuitem{display:block;padding:10px 14px;border-radius:6px;font-size:18px;white-space:nowrap}
+/* storyline page */
+.st-hero{background:var(--head-bg);color:var(--head-text);padding:32px 24px 40px}
+.st-hero a{color:var(--head-text)}
+.st-wrap{max-width:1040px;margin:0 auto}
+.st-hero h1{font-size:2.2rem;margin:16px 0 8px}
+.st-persona{display:flex;gap:16px;align-items:center;margin:20px 0 8px}
+.st-avatar{width:64px;height:64px;border-radius:50%;background:var(--head-chip);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700}
+.st-quote{font-size:1.25rem;margin:8px 0;font-weight:600}
+.st-tag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;font-weight:600;margin:8px 0}
+main.st-main{max-width:1040px;margin:0 auto;padding:24px}
+.st-beats{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
+.st-beat{display:grid;grid-template-columns:96px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.st-when{font-weight:700}
+.st-when b{display:block;font-size:1.6rem;font-family:var(--font-head)}
+.st-verb{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:0 10px;font-weight:700;font-size:.9rem}
+.st-chat{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.st-chat p{margin:0;max-width:80%;border-radius:10px;padding:6px 12px;background:var(--bg);border:1px solid var(--line)}
+.st-chat p.st-me{align-self:flex-end;background:var(--info-bg);color:var(--info-text);border-color:var(--info-bg)}
+.st-touch{font-size:.9rem;color:var(--muted)}
+.st-result{display:inline-block;background:var(--ok-bg);color:var(--ok-text);border-radius:6px;padding:2px 10px;font-weight:600;font-size:.9rem}
+.st-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.st-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.st-card a.st-cta{display:inline-block;margin:6px 8px 0 0;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:6px 14px;font-weight:600;text-decoration:none}
+.st-card a.st-cta2{display:inline-block;margin:6px 8px 0 0;border:1px solid var(--accent);color:var(--link);border-radius:6px;padding:5px 14px;font-weight:600;text-decoration:none}
+.st-close{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--head-bg);color:var(--head-text);padding:20px 24px;margin-top:32px}
+.st-close a{color:var(--head-text)}
+/* reduced motion: no travel, no typing, no pulse */
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* print the learner guide only */
+@media print{
+  .lw-top,#lw-presenter,.lw-watch,button.lw-copy,#lw-reset,.lw-progressrow,.lw-skip,.lw-toc{display:none!important}
+  body{background:#FFFFFF;color:#000000;font-size:11pt}
+  section.lw-s,.lw-hero{border:1px solid #808080;break-inside:avoid-page}
+  a{color:#000000}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+  ol.lw-steps input[type=checkbox]{-webkit-appearance:none;appearance:none;border:1.5px solid #000000;width:14px;height:14px}
+  .lw-why,.lw-know,.lw-watchout,.lw-safe,.lw-copybox,.lw-appendix pre{background:#FFFFFF!important;color:#000000!important;border:1px solid #808080}
+}
+@media (max-width:700px){.lw-top{padding:8px 12px}main.lw-guide{padding:12px}.st-beat{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="mode-guide">
+<a class="lw-skip" href="#guide-main">Skip to the learner guide</a>
+<header class="lw-top"><h1>Lab 04: Implement virtual networking</h1><span class="lw-meta">AZ-104 · Thursday 3 December 2026</span><span class="lw-grow"></span><a class="lw-homelink" href="index.html">Storyline</a><div class="lw-modes" role="group" aria-label="View"><button type="button" data-mode="presenter" aria-pressed="false">Presenter walkthrough</button><button type="button" data-mode="guide" aria-pressed="true">Learner guide</button></div></header>
+<main id="guide-main" class="lw-guide" tabindex="-1">
+<section class="lw-hero" id="overview"><svg class="lw-logo" role="img" aria-label="Microsoft" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-496 -888 1576 336"><path fill="#737373" fill-rule="evenodd" d="M112 -821 C112 -821 112 -821 159 -821 C159 -821 159 -821 159 -619 C159 -619 159 -619 125 -619 C125 -619 125 -619 125 -747 C125 -756 125 -769 126 -784 C126 -784 126 -784 126 -784 C124 -778 123 -771 121 -768 C121 -768 121 -768 61 -619 C61 -619 61 -619 38 -619 C38 -619 38 -619 -22 -766 C-23 -770 -25 -776 -27 -784 C-27 -784 -27 -784 -28 -784 C-27 -780 -27 -776 -27 -771 C-26 -760 -26 -751 -26 -743 C-26 -743 -26 -743 -26 -619 C-26 -619 -26 -619 -59 -619 C-59 -619 -59 -619 -59 -821 C-59 -821 -59 -821 -9 -821 C-9 -821 -9 -821 41 -694 C46 -683 49 -674 50 -668 C50 -668 50 -668 51 -668 C51 -668 51 -668 60 -694 Z M192 -619 C226 -619 226 -619 226 -619 C226 -764 226 -764 226 -764 C192 -764 192 -764 192 -764 C192 -619 192 -619 192 -619 Z M210 -825 C204 -825 199 -823 195 -819 C191 -816 189 -811 189 -805 C189 -800 191 -795 195 -791 C199 -788 204 -786 210 -786 C215 -786 220 -788 224 -791 C228 -795 230 -800 230 -805 C230 -811 228 -815 224 -819 C220 -823 215 -825 210 -825 Z M346 -765 C340 -767 334 -767 327 -767 C312 -767 298 -764 286 -757 C274 -751 265 -741 259 -729 C253 -717 250 -703 250 -688 C250 -674 253 -662 259 -651 C265 -640 273 -631 284 -625 C295 -619 307 -616 321 -616 C337 -616 351 -619 362 -625 C363 -626 363 -626 363 -626 C363 -657 363 -657 363 -657 C361 -656 361 -656 361 -656 C356 -652 351 -649 345 -647 C339 -645 333 -644 328 -644 C315 -644 304 -648 296 -656 C289 -665 285 -676 285 -691 C285 -705 289 -717 297 -726 C305 -735 316 -739 329 -739 C340 -739 351 -735 361 -728 C363 -727 363 -727 363 -727 C363 -760 363 -760 363 -760 C362 -760 362 -760 362 -760 C358 -762 353 -764 346 -765 Z M458 -766 C450 -766 442 -764 436 -758 C430 -753 426 -747 423 -739 C422 -739 422 -739 422 -739 C422 -764 422 -764 422 -764 C388 -764 388 -764 388 -764 C388 -619 388 -619 388 -619 C422 -619 422 -619 422 -619 C422 -693 422 -693 422 -693 C422 -706 425 -716 431 -724 C436 -732 444 -736 453 -736 C456 -736 459 -735 463 -734 C467 -733 469 -732 471 -731 C472 -730 472 -730 472 -730 C472 -764 472 -764 472 -764 C472 -764 472 -764 472 -764 C469 -766 464 -766 458 -766 Z M551 -767 C573 -767 591 -761 604 -747 C616 -734 623 -716 623 -693 C623 -670 616 -651 602 -637 C589 -623 570 -616 547 -616 C525 -616 507 -623 494 -636 C481 -649 474 -667 474 -690 C474 -714 481 -733 494 -747 C508 -760 527 -767 551 -767 Z M578 -656 C584 -664 587 -676 587 -692 C587 -707 584 -719 577 -727 C570 -735 561 -739 549 -739 C537 -739 527 -735 520 -727 C513 -718 509 -706 509 -691 C509 -676 513 -664 520 -656 C527 -648 537 -644 549 -644 C562 -644 571 -648 578 -656 Z M698 -704 C687 -708 680 -712 678 -715 C675 -717 673 -721 673 -726 C673 -730 675 -733 679 -736 C682 -739 687 -740 693 -740 C699 -740 705 -739 711 -738 C717 -736 722 -733 726 -731 C727 -730 727 -730 727 -730 C727 -761 727 -761 727 -761 C727 -761 727 -761 727 -761 C723 -763 718 -764 711 -766 C705 -767 699 -767 694 -767 C678 -767 665 -763 655 -755 C644 -747 639 -736 639 -723 C639 -716 640 -710 642 -705 C645 -700 648 -695 653 -692 C657 -688 664 -684 674 -680 C681 -677 687 -674 691 -672 C695 -670 697 -668 699 -665 C700 -663 701 -661 701 -657 C701 -648 694 -643 679 -643 C673 -643 667 -644 660 -646 C653 -649 646 -652 641 -656 C639 -657 639 -657 639 -657 C639 -624 639 -624 639 -624 C640 -624 640 -624 640 -624 C644 -621 651 -620 658 -618 C665 -617 672 -616 677 -616 C695 -616 709 -620 719 -628 C730 -637 735 -648 735 -661 C735 -671 732 -679 727 -686 C721 -693 711 -699 698 -704 Z M826 -767 C849 -767 867 -761 879 -747 C892 -734 898 -716 898 -693 C898 -670 892 -651 878 -637 C865 -623 846 -616 823 -616 C801 -616 783 -623 770 -636 C757 -649 750 -667 750 -690 C750 -714 757 -733 770 -747 C784 -760 803 -767 826 -767 Z M853 -656 C860 -664 863 -676 863 -692 C863 -707 860 -719 853 -727 C846 -735 837 -739 825 -739 C812 -739 803 -735 796 -727 C789 -718 785 -706 785 -691 C785 -676 789 -664 796 -656 C803 -648 812 -644 825 -644 C837 -644 847 -648 853 -656 Z M1080 -736 C1080 -764 1080 -764 1080 -764 C1045 -764 1045 -764 1045 -764 C1045 -807 1045 -807 1045 -807 C1044 -807 1044 -807 1044 -807 C1012 -797 1012 -797 1012 -797 C1011 -796 1011 -796 1011 -796 C1011 -764 1011 -764 1011 -764 C960 -764 960 -764 960 -764 C960 -782 960 -782 960 -782 C960 -790 962 -797 966 -801 C969 -806 975 -808 981 -808 C986 -808 991 -807 996 -804 C998 -804 998 -804 998 -804 C998 -833 998 -833 998 -833 C997 -833 997 -833 997 -833 C992 -835 986 -836 978 -836 C968 -836 959 -833 951 -829 C943 -825 937 -819 932 -811 C928 -803 926 -794 926 -784 C926 -764 926 -764 926 -764 C902 -764 902 -764 902 -764 C902 -736 902 -736 902 -736 C926 -736 926 -736 926 -736 C926 -619 926 -619 926 -619 C960 -619 960 -619 960 -619 C960 -736 960 -736 960 -736 C1011 -736 1011 -736 1011 -736 C1011 -662 1011 -662 1011 -662 C1011 -631 1025 -616 1054 -616 C1059 -616 1063 -616 1068 -617 C1074 -619 1077 -620 1079 -621 C1080 -621 1080 -621 1080 -621 C1080 -649 1080 -649 1080 -649 C1078 -648 1078 -648 1078 -648 C1076 -647 1074 -646 1071 -645 C1068 -644 1066 -644 1064 -644 C1058 -644 1053 -646 1050 -649 C1047 -653 1045 -659 1045 -668 C1045 -736 1045 -736 1045 -736 Z"/><path fill="#F25022" fill-rule="evenodd" d="M-336 -728 L-496 -728 L-496 -888 L-336 -888 L-336 -728 L-336 -728 Z"/><path fill="#7FBA00" fill-rule="evenodd" d="M-160 -728 L-319 -728 L-319 -888 L-160 -888 L-160 -728 L-160 -728 Z"/><path fill="#00A4EF" fill-rule="evenodd" d="M-336 -552 L-496 -552 L-496 -712 L-336 -712 L-336 -552 L-336 -552 Z"/><path fill="#FFB900" fill-rule="evenodd" d="M-160 -552 L-319 -552 L-319 -712 L-160 -712 L-160 -552 L-160 -552 Z"/></svg><p class="lw-kicker">AZ-104 · Lab 04 · Implement Virtual Networking</p><h2>Implement virtual networking</h2><p>Build two virtual networks (one in the portal, one from a template), protect a subnet with an application security group and a network security group, and resolve names with public and private Azure DNS zones.</p><p class="lw-exmeta">About 50 minutes · 4 exercises · Delivery Thursday 3 December 2026</p><ol class="lw-flow" aria-label="Lab flow"><li>Create a virtual network with subnets in the portal</li><li>Create a virtual network from a template</li><li>Control traffic with an application security group and a network security group</li><li>Configure public and private Azure DNS zones</li></ol><div class="lw-progressrow"><label for="lw-progress">Your progress</label><progress id="lw-progress" value="0" max="1"></progress><span id="lw-progress-text" aria-live="polite"></span><button type="button" id="lw-reset">Reset progress</button></div><p class="lw-exmeta">Progress is saved in this browser only.</p><ul class="lw-toc"><li><a href="#prerequisites">Prerequisites</a></li><li><a href="#before">Before you start</a></li><li><a href="#ex1">Exercise 1</a></li><li><a href="#ex2">Exercise 2</a></li><li><a href="#ex3">Exercise 3</a></li><li><a href="#ex4">Exercise 4</a></li><li><a href="#your-turn">Your turn</a></li><li><a href="#trouble">If something goes wrong</a></li><li><a href="#cleanup">Clean-up</a></li><li><a href="#appendix">Appendix</a></li><li><a href="#sources">Sources</a></li></ul></section>
+<section class="lw-s" id="prerequisites"><h2>Prerequisites</h2><ul><li>An Azure subscription for the lab (your lab environment or your own).</li><li>Visual Studio Code to edit the exported template in exercise 2 (open it as a trusted window, not in Restricted Mode).</li><li>About 50 minutes.</li></ul><div class="lw-watchout"><span class="lw-label">Azure: region, quota and cost</span><p>Region used in the steps: <strong>East US</strong>. Resource group: <code>az104-rg4</code>. If a deployment fails because of capacity or quota limits, change the configuration or choose a different region.</p><p>There's no charge for Azure Virtual Network itself; other resources can be billed in your own subscription, so delete the resource group when you finish (<a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview" target="_blank" rel="noopener noreferrer">Microsoft Learn</a>).</p></div></section>
+<section class="lw-s" id="before"><h2>Before you start</h2><p>This walkthrough adds no files of its own: use the files the official lab provides, where it mentions them.</p><p>Open the <strong>Presenter walkthrough</strong> (top bar) to watch any exercise first; each exercise also has a <strong>Watch</strong> button.</p></section>
+<section class="lw-s" id="ex1"><div class="lw-exhead"><h2>Exercise 1: Create a virtual network with subnets in the portal</h2><span class="lw-exmeta">12 min · Azure portal</span><a class="lw-watch" href="#walkthrough=ex1">Watch this exercise</a></div><div class="lw-what"><span class="lw-label">What you do</span>Create <strong>CoreServicesVnet</strong> (10.20.0.0/16) with two /24 subnets, then export it as a template for exercise 2.</div><ol class="lw-steps"><li><input type="checkbox" id="cb-az104-lab04-ex1-s1" data-step="ex1-s1"><div><label for="cb-az104-lab04-ex1-s1"><span class="lw-stepnum"></span>Sign in to the Azure portal and search for <strong>Virtual networks</strong>.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex1-s2" data-step="ex1-s2"><div><label for="cb-az104-lab04-ex1-s2"><span class="lw-stepnum"></span>Select <strong>+ Create</strong>.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex1-s3" data-step="ex1-s3"><div><label for="cb-az104-lab04-ex1-s3"><span class="lw-stepnum"></span>On <strong>Basics</strong>, set <strong>Resource group</strong> to <code>az104-rg4</code> (create it if needed), <strong>Name</strong> to <code>CoreServicesVnet</code> and <strong>Region</strong> to <strong>(US) East US</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Resource group</th><td><code>az104-rg4</code></td></tr><tr><th scope="row">Name</th><td><code>CoreServicesVnet</code></td></tr><tr><th scope="row">Region</th><td><code>(US) East US</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex1-s4" data-step="ex1-s4"><div><label for="cb-az104-lab04-ex1-s4"><span class="lw-stepnum"></span>On the <strong>Address space</strong> tab, replace the IPv4 address space with <code>10.20.0.0/16</code>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">IPv4 address space</th><td><code>10.20.0.0/16</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex1-s5" data-step="ex1-s5"><div><label for="cb-az104-lab04-ex1-s5"><span class="lw-stepnum"></span>Select <strong>+ Add a subnet</strong>, delete the <strong>default</strong> subnet, and add <strong>SharedServicesSubnet</strong> (starting address <code>10.20.10.0</code>, size <code>/24</code>) and <strong>DatabaseSubnet</strong> (<code>10.20.20.0</code>, <code>/24</code>).</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex1-s6" data-step="ex1-s6"><div><label for="cb-az104-lab04-ex1-s6"><span class="lw-stepnum"></span>Select <strong>Review + create</strong> and check the values.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex1-s7" data-step="ex1-s7"><div><label for="cb-az104-lab04-ex1-s7"><span class="lw-stepnum"></span>Select <strong>Create</strong> and wait for the deployment to finish.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex1-s8" data-step="ex1-s8"><div><label for="cb-az104-lab04-ex1-s8"><span class="lw-stepnum"></span>Select <strong>Go to resource</strong>. Under <strong>Settings</strong>, open <strong>Address space</strong> and <strong>Subnets</strong> and check the values.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex1-s9" data-step="ex1-s9"><div><label for="cb-az104-lab04-ex1-s9"><span class="lw-stepnum"></span>Look at the size of each subnet.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex1-s10" data-step="ex1-s10"><div><label for="cb-az104-lab04-ex1-s10"><span class="lw-stepnum"></span>Under <strong>Automation</strong>, select <strong>Export template</strong>. Download the file on the <strong>Template</strong> tab and on the <strong>Parameters</strong> tab, and keep <code>template.json</code> and <code>parameters.json</code> for exercise 2.</label></div></li></ol><div class="lw-why"><span class="lw-label">Why it matters</span><p>A virtual network is your own private network in Azure. Planning a large address space and separate subnets now leaves room to grow and keeps workloads apart; avoid overlapping ranges so networks can connect later. <a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview" target="_blank" rel="noopener noreferrer">What is Azure Virtual Network?</a></p></div><div class="lw-know"><span class="lw-label">How you know it worked</span><p>Open <strong>CoreServicesVnet</strong> › <strong>Subnets</strong>.<br><strong>Expected:</strong> SharedServicesSubnet (10.20.10.0/24) and DatabaseSubnet (10.20.20.0/24) are listed <span class="lw-badge">What the screen shows</span></p><p>How many addresses can you use in a /24 subnet?<br><strong>Expected:</strong> 251 usable addresses in each /24 subnet <span class="lw-badge">Calculation · Boundary case</span></p><p>How to work it out: A /24 subnet has 256 addresses. Azure reserves 5 in every subnet, so 256 − 5 = 251.</p></div><div class="lw-watchout"><span class="lw-label">Watch out</span><p>Every subnet loses five addresses that Azure reserves, so size subnets with that in mind. (from the lab)</p></div></section>
+<section class="lw-s" id="ex2"><div class="lw-exhead"><h2>Exercise 2: Create a virtual network from a template</h2><span class="lw-exmeta">12 min · Visual Studio Code and Azure portal</span><a class="lw-watch" href="#walkthrough=ex2">Watch this exercise</a></div><div class="lw-what"><span class="lw-label">What you do</span>Edit the exported template to describe <strong>ManufacturingVnet</strong> (10.30.0.0/16), then deploy it with <strong>Deploy a custom template</strong>.</div><ol class="lw-steps"><li><input type="checkbox" id="cb-az104-lab04-ex2-s1" data-step="ex2-s1"><div><label for="cb-az104-lab04-ex2-s1"><span class="lw-stepnum"></span>Open <code>template.json</code> in Visual Studio Code (trusted window). Replace <strong>CoreServicesVnet</strong> with <code>ManufacturingVnet</code> and <strong>10.20.0.0</strong> with <code>10.30.0.0</code>.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex2-s2" data-step="ex2-s2"><div><label for="cb-az104-lab04-ex2-s2"><span class="lw-stepnum"></span>Replace <strong>SharedServicesSubnet</strong> with <code>SensorSubnet1</code>, <strong>10.20.10.0/24</strong> with <code>10.30.20.0/24</code>, <strong>DatabaseSubnet</strong> with <code>SensorSubnet2</code> and <strong>10.20.20.0/24</strong> with <code>10.30.21.0/24</code>. Save the file.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex2-s3" data-step="ex2-s3"><div><label for="cb-az104-lab04-ex2-s3"><span class="lw-stepnum"></span>In <code>parameters.json</code>, replace the one occurrence of <strong>CoreServicesVnet</strong> with <code>ManufacturingVnet</code> and save the file.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex2-s4" data-step="ex2-s4"><div><label for="cb-az104-lab04-ex2-s4"><span class="lw-stepnum"></span>In the portal, search for <strong>Deploy a custom template</strong>. Select <strong>Build your own template in the editor</strong> › <strong>Load file</strong> (<code>template.json</code>) › <strong>Save</strong>, then <strong>Edit parameters</strong> › <strong>Load file</strong> (<code>parameters.json</code>) › <strong>Save</strong>.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex2-s5" data-step="ex2-s5"><div><label for="cb-az104-lab04-ex2-s5"><span class="lw-stepnum"></span>Make sure <strong>Resource group</strong> is <code>az104-rg4</code>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Resource group</th><td><code>az104-rg4</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex2-s6" data-step="ex2-s6"><div><label for="cb-az104-lab04-ex2-s6"><span class="lw-stepnum"></span>Select <strong>Review + create</strong>, check the values, then select <strong>Create</strong>.</label><div class="lw-safe"><span class="lw-label">Real control, not just wording</span><p><strong>Deploy a custom template</strong>: Creates or changes resources in the az104-rg4 resource group. <strong>Review + create</strong> validates the deployment and shows every value before anything is created. For template changes you can also run a <strong>what-if</strong> preview, which doesn't change any resources.</p></div></div></li><li><input type="checkbox" id="cb-az104-lab04-ex2-s7" data-step="ex2-s7"><div><label for="cb-az104-lab04-ex2-s7"><span class="lw-stepnum"></span>Open <strong>ManufacturingVnet</strong> › <strong>Subnets</strong> and check the subnets.</label></div></li></ol><div class="lw-why"><span class="lw-label">Why it matters</span><p>A template describes the network as code, so you can deploy the same design again with new names and ranges instead of repeating every click. For changes to existing deployments, a what-if preview shows what would change without changing anything. <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deploy-what-if" target="_blank" rel="noopener noreferrer">Template deployment what-if</a></p></div><div class="lw-know"><span class="lw-label">How you know it worked</span><p>Open <strong>ManufacturingVnet</strong> › <strong>Subnets</strong>.<br><strong>Expected:</strong> SensorSubnet1 (10.30.20.0/24) and SensorSubnet2 (10.30.21.0/24) are listed <span class="lw-badge">What the screen shows</span></p></div><div class="lw-watchout"><span class="lw-label">Watch out</span><p>If a deployment fails part way and you deploy again, remove the resources that were already created, then retry. (from the lab)</p></div></section>
+<section class="lw-s" id="ex3"><div class="lw-exhead"><h2>Exercise 3: Control traffic with an application security group and a network security group</h2><span class="lw-exmeta">14 min · Azure portal</span><a class="lw-watch" href="#walkthrough=ex3">Watch this exercise</a></div><div class="lw-what"><span class="lw-label">What you do</span>Create <strong>asg-web</strong> and <strong>myNSGSecure</strong>, associate the NSG with <strong>SharedServicesSubnet</strong>, allow web traffic from the ASG and deny outbound internet traffic.</div><ol class="lw-steps"><li><input type="checkbox" id="cb-az104-lab04-ex3-s1" data-step="ex3-s1"><div><label for="cb-az104-lab04-ex3-s1"><span class="lw-stepnum"></span>Search for <strong>Application security groups</strong> › <strong>+ Create</strong>. Set <strong>Resource group</strong> <code>az104-rg4</code>, <strong>Name</strong> <code>asg-web</code>, <strong>Region</strong> <strong>East US</strong>, then <strong>Review + create</strong> › <strong>Create</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Resource group</th><td><code>az104-rg4</code></td></tr><tr><th scope="row">Name</th><td><code>asg-web</code></td></tr><tr><th scope="row">Region</th><td><code>East US</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex3-s2" data-step="ex3-s2"><div><label for="cb-az104-lab04-ex3-s2"><span class="lw-stepnum"></span>Search for <strong>Network security groups</strong> › <strong>+ Create</strong>. Set <strong>Resource group</strong> <code>az104-rg4</code>, <strong>Name</strong> <code>myNSGSecure</code>, <strong>Region</strong> <strong>East US</strong>, then <strong>Review + create</strong> › <strong>Create</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Resource group</th><td><code>az104-rg4</code></td></tr><tr><th scope="row">Name</th><td><code>myNSGSecure</code></td></tr><tr><th scope="row">Region</th><td><code>East US</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex3-s3" data-step="ex3-s3"><div><label for="cb-az104-lab04-ex3-s3"><span class="lw-stepnum"></span>Select <strong>Go to resource</strong>. Under <strong>Settings</strong>, select <strong>Subnets</strong> › <strong>Associate</strong>.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex3-s4" data-step="ex3-s4"><div><label for="cb-az104-lab04-ex3-s4"><span class="lw-stepnum"></span>Choose <strong>Virtual network</strong> <strong>CoreServicesVnet (az104-rg4)</strong> and <strong>Subnet</strong> <strong>SharedServicesSubnet</strong>, then select <strong>OK</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Virtual network</th><td><code>CoreServicesVnet (az104-rg4)</code></td></tr><tr><th scope="row">Subnet</th><td><code>SharedServicesSubnet</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex3-s5" data-step="ex3-s5"><div><label for="cb-az104-lab04-ex3-s5"><span class="lw-stepnum"></span>Select <strong>Inbound security rules</strong>. Notice the default rules: only other virtual networks (<strong>AllowVNetInBound</strong>) and load balancers (<strong>AllowAzureLoadBalancerInBound</strong>) are allowed in. Select <strong>+ Add</strong>.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex3-s6" data-step="ex3-s6"><div><label for="cb-az104-lab04-ex3-s6"><span class="lw-stepnum"></span>Create the inbound rule with these values, then select <strong>Add</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Source</th><td><code>Application security group</code></td></tr><tr><th scope="row">Source application security groups</th><td><code>asg-web</code></td></tr><tr><th scope="row">Source port ranges</th><td><code>*</code></td></tr><tr><th scope="row">Destination</th><td><code>Any</code></td></tr><tr><th scope="row">Service</th><td><code>Custom</code></td></tr><tr><th scope="row">Destination port ranges</th><td><code>80,443</code></td></tr><tr><th scope="row">Protocol</th><td><code>TCP</code></td></tr><tr><th scope="row">Action</th><td><code>Allow</code></td></tr><tr><th scope="row">Priority</th><td><code>100</code></td></tr><tr><th scope="row">Name</th><td><code>AllowASG</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex3-s7" data-step="ex3-s7"><div><label for="cb-az104-lab04-ex3-s7"><span class="lw-stepnum"></span>Select <strong>Outbound security rules</strong>. Notice <strong>AllowInternetOutBound</strong>: priority 65001, and it can't be deleted.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex3-s8" data-step="ex3-s8"><div><label for="cb-az104-lab04-ex3-s8"><span class="lw-stepnum"></span>Select <strong>+ Add</strong>.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex3-s9" data-step="ex3-s9"><div><label for="cb-az104-lab04-ex3-s9"><span class="lw-stepnum"></span>Create the outbound rule with these values, then select <strong>Add</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Source</th><td><code>Any</code></td></tr><tr><th scope="row">Source port ranges</th><td><code>*</code></td></tr><tr><th scope="row">Destination</th><td><code>Service tag</code></td></tr><tr><th scope="row">Destination service tag</th><td><code>Internet</code></td></tr><tr><th scope="row">Service</th><td><code>Custom</code></td></tr><tr><th scope="row">Destination port ranges</th><td><code>*</code></td></tr><tr><th scope="row">Protocol</th><td><code>Any</code></td></tr><tr><th scope="row">Action</th><td><code>Deny</code></td></tr><tr><th scope="row">Priority</th><td><code>4096</code></td></tr><tr><th scope="row">Name</th><td><code>DenyInternetOutbound</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex3-s10" data-step="ex3-s10"><div><label for="cb-az104-lab04-ex3-s10"><span class="lw-stepnum"></span>Compare the priorities of <strong>DenyInternetOutbound</strong> and <strong>AllowInternetOutBound</strong>.</label></div></li></ol><div class="lw-why"><span class="lw-label">Why it matters</span><p>A network security group allows or denies traffic with rules processed in priority order, lower numbers first. An application security group lets a rule target a group of servers by role instead of by IP address, so the policy keeps working as servers change. <a href="https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview" target="_blank" rel="noopener noreferrer">Azure network security groups overview</a></p></div><div class="lw-know"><span class="lw-label">How you know it worked</span><p>Look at <strong>Inbound security rules</strong>.<br><strong>Expected:</strong> AllowASG allows TCP 80,443 from asg-web at priority 100 <span class="lw-badge">What the screen shows</span></p><p>Look at <strong>Outbound security rules</strong> before you add a rule.<br><strong>Expected:</strong> AllowInternetOutBound is listed at priority 65001 and can't be deleted: that's expected <span class="lw-badge">What the screen shows · Nothing-wrong case</span></p><p>Which outbound rule wins for internet traffic?<br><strong>Expected:</strong> DenyInternetOutbound (4096) is processed before AllowInternetOutBound (65001), so outbound internet traffic is denied <span class="lw-badge">Calculation · Boundary case</span></p><p>How to work it out: Rules are processed in priority order, lower numbers first, and 4096 is the highest number a rule you create can use.</p></div></section>
+<section class="lw-s" id="ex4"><div class="lw-exhead"><h2>Exercise 4: Configure public and private Azure DNS zones</h2><span class="lw-exmeta">12 min · Azure portal and Cloud Shell</span><a class="lw-watch" href="#walkthrough=ex4">Watch this exercise</a></div><div class="lw-what"><span class="lw-label">What you do</span>Create a public DNS zone with a <strong>www</strong> record and test it with <code>nslookup</code>, then create the private zone <strong>private.contoso.com</strong>, link it to <strong>ManufacturingVnet</strong> and add a <strong>sensorvm</strong> record.</div><ol class="lw-steps"><li><input type="checkbox" id="cb-az104-lab04-ex4-s1" data-step="ex4-s1"><div><label for="cb-az104-lab04-ex4-s1"><span class="lw-stepnum"></span>Search for <strong>DNS zones</strong> › <strong>+ Create</strong>. Set <strong>Resource group</strong> <code>az104-rg4</code> and <strong>Name</strong> to a unique name such as <code>contosoxyz104.com</code>, then <strong>Review + create</strong> › <strong>Create</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Resource group</th><td><code>az104-rg4</code></td></tr><tr><th scope="row">Name</th><td><code>contosoxyz104.com</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex4-s2" data-step="ex4-s2"><div><label for="cb-az104-lab04-ex4-s2"><span class="lw-stepnum"></span>Select <strong>Go to resource</strong>. On <strong>Overview</strong>, copy one of the four name servers.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex4-s3" data-step="ex4-s3"><div><label for="cb-az104-lab04-ex4-s3"><span class="lw-stepnum"></span>Under <strong>DNS Management</strong>, select <strong>Recordsets</strong> › <strong>+ Add</strong>, enter these values and select <strong>Add</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Name</th><td><code>www</code></td></tr><tr><th scope="row">Type</th><td><code>A</code></td></tr><tr><th scope="row">Alias record set</th><td><code>No</code></td></tr><tr><th scope="row">TTL</th><td><code>1</code></td></tr><tr><th scope="row">IP address</th><td><code>10.1.1.4</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex4-s4" data-step="ex4-s4"><div><label for="cb-az104-lab04-ex4-s4"><span class="lw-stepnum"></span>In Cloud Shell or a command prompt, run <code>nslookup</code> for your <strong>www</strong> record against the name server you copied.</label><div class="lw-copybox"><pre id="copy-ex4-s4">nslookup www.contosoxyz104.com &lt;name server name you copied&gt;</pre><button type="button" class="lw-copy" data-copy="copy-ex4-s4">Copy</button></div></div></li><li><input type="checkbox" id="cb-az104-lab04-ex4-s5" data-step="ex4-s5"><div><label for="cb-az104-lab04-ex4-s5"><span class="lw-stepnum"></span>Search for <strong>Private DNS zones</strong> › <strong>+ Create</strong>. Set <strong>Resource group</strong> <code>az104-rg4</code>, <strong>Name</strong> <code>private.contoso.com</code> and <strong>Region</strong> <strong>East US</strong>, then <strong>Review + create</strong> › <strong>Create</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Resource group</th><td><code>az104-rg4</code></td></tr><tr><th scope="row">Name</th><td><code>private.contoso.com</code></td></tr><tr><th scope="row">Region</th><td><code>East US</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex4-s6" data-step="ex4-s6"><div><label for="cb-az104-lab04-ex4-s6"><span class="lw-stepnum"></span>Select <strong>Go to resource</strong> and look at <strong>Overview</strong>: a private zone has no name server records.</label></div></li><li><input type="checkbox" id="cb-az104-lab04-ex4-s7" data-step="ex4-s7"><div><label for="cb-az104-lab04-ex4-s7"><span class="lw-stepnum"></span>Under <strong>DNS Management</strong>, select <strong>Virtual network links</strong> › <strong>+ Add</strong>. Set <strong>Link name</strong> <code>manufacturing-link</code> and <strong>Virtual network</strong> <code>ManufacturingVnet</code>, then create the link.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Link name</th><td><code>manufacturing-link</code></td></tr><tr><th scope="row">Virtual network</th><td><code>ManufacturingVnet</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-az104-lab04-ex4-s8" data-step="ex4-s8"><div><label for="cb-az104-lab04-ex4-s8"><span class="lw-stepnum"></span>Select <strong>Recordsets</strong> › <strong>+ Add</strong>, enter these values and select <strong>Add</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Name</th><td><code>sensorvm</code></td></tr><tr><th scope="row">Type</th><td><code>A</code></td></tr><tr><th scope="row">TTL</th><td><code>1</code></td></tr><tr><th scope="row">IP address</th><td><code>10.1.1.4</code></td></tr></tbody></table></div></li></ol><div class="lw-why"><span class="lw-label">Why it matters</span><p>Azure DNS hosts both internet-facing domains and private zones. A private zone resolves names only for the virtual networks linked to it, so internal names such as sensors stay off the internet. <a href="https://learn.microsoft.com/en-us/azure/dns/dns-overview" target="_blank" rel="noopener noreferrer">Azure DNS overview</a></p></div><div class="lw-know"><span class="lw-label">How you know it worked</span><p>Run the <code>nslookup</code> command.<br><strong>Expected:</strong> www.contosoxyz104.com (or your own zone name) resolves to 10.1.1.4 <span class="lw-badge">Exact result</span></p><p>Open the private zone's <strong>Overview</strong>.<br><strong>Expected:</strong> No name server records are listed: that's expected for a private zone <span class="lw-badge">What the screen shows · Nothing-wrong case</span></p></div><div class="lw-watchout"><span class="lw-label">Watch out</span><p>contoso.com is reserved: pick a unique zone name and use that same name in nslookup. (from the lab)</p></div></section>
+<section class="lw-s" id="your-turn"><h2>Your turn</h2><p>Use what you built on a new problem.</p><table class="lw-t2"><thead><tr><th scope="col">Try this</th><th scope="col">Hint</th></tr></thead><tbody><tr><td>Add a third subnet, <code>SensorSubnet3</code> (10.30.22.0/24), to the template and redeploy it.</td><td>Copy an existing subnet block and keep the ranges from overlapping.</td></tr><tr><td>Add an <code>api</code> record (10.1.1.5) to the private zone. Which network can resolve it?</td><td>Only virtual networks linked to the zone resolve its names.</td></tr></tbody></table></section>
+<section class="lw-s" id="trouble"><h2>If something goes wrong</h2><table class="lw-t2"><thead><tr><th scope="col">Problem</th><th scope="col">Fix</th><th scope="col">Source</th></tr></thead><tbody><tr><td>A deployment fails because of capacity or quota limits.</td><td>Adjust the configuration or choose a different region.</td><td><a href="https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator/blob/master/Instructions/Labs/LAB_04-Implement_Virtual_Networking.md" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td>Deleting the resource group fails.</td><td>A Delete lock on a resource blocks deleting its resource group: remove the lock first, then delete.</td><td><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td>contoso.com is rejected when you create the public zone.</td><td>It's reserved. Use a unique name and the same name in nslookup.</td><td><a href="https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator/blob/master/Instructions/Labs/LAB_04-Implement_Virtual_Networking.md" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td>Deploying the template again fails part way.</td><td>Remove the resources that were already created, then deploy again.</td><td><a href="https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator/blob/master/Instructions/Labs/LAB_04-Implement_Virtual_Networking.md" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td>nslookup returns no answer.</td><td>Query your own zone name against the name server you copied. Names in a private zone don't resolve from the internet.</td><td><a href="https://learn.microsoft.com/en-us/azure/dns/private-dns-privatednszone" target="_blank" rel="noopener noreferrer">Source</a></td></tr></tbody></table></section>
+<section class="lw-s" id="cleanup"><h2>Clean-up</h2><p>Do this when you finish, so nothing keeps running or costing money.</p><ol class="lw-steps"><li><input type="checkbox" id="cb-az104-lab04-cl-1" data-step="cl-1"><div><label for="cb-az104-lab04-cl-1"><span class="lw-stepnum"></span>If you used your own subscription, select the <strong>az104-rg4</strong> resource group › <strong>Delete resource group</strong>, enter the name and select <strong>Delete</strong>.</label><p class="lw-exmeta">Deleting a resource group is irreversible, and it removes every resource in it.</p></div></li><li><input type="checkbox" id="cb-az104-lab04-cl-2" data-step="cl-2"><div><label for="cb-az104-lab04-cl-2"><span class="lw-stepnum"></span>Or run <code>az group delete --name az104-rg4</code> in Cloud Shell.</label><p class="lw-exmeta">Same result from the command line.</p></div></li></ol></section>
+<section class="lw-s lw-appendix" id="appendix"><h2>Appendix: final configuration</h2><h3>Every value you entered</h3><table class="lw-t2"><thead><tr><th scope="col">Exercise</th><th scope="col">Field or change</th><th scope="col">Value</th></tr></thead><tbody><tr><td>1</td><td>Resource group</td><td><code>az104-rg4</code></td></tr><tr><td>1</td><td>Name</td><td><code>CoreServicesVnet</code></td></tr><tr><td>1</td><td>Region</td><td><code>(US) East US</code></td></tr><tr><td>1</td><td>IPv4 address space</td><td><code>10.20.0.0/16</code></td></tr><tr><td>1</td><td>Added</td><td><code>SharedServicesSubnet · 10.20.10.0 · /24</code></td></tr><tr><td>1</td><td>Added</td><td><code>DatabaseSubnet · 10.20.20.0 · /24</code></td></tr><tr><td>2</td><td>Changed CoreServicesVnet</td><td><code>ManufacturingVnet</code></td></tr><tr><td>2</td><td>Changed 10.20.0.0/16</td><td><code>10.30.0.0/16</code></td></tr><tr><td>2</td><td>Changed SharedServicesSubnet</td><td><code>SensorSubnet1</code></td></tr><tr><td>2</td><td>Changed 10.20.10.0/24</td><td><code>10.30.20.0/24</code></td></tr><tr><td>2</td><td>Changed DatabaseSubnet</td><td><code>SensorSubnet2</code></td></tr><tr><td>2</td><td>Changed 10.20.20.0/24</td><td><code>10.30.21.0/24</code></td></tr><tr><td>2</td><td>Resource group</td><td><code>az104-rg4</code></td></tr><tr><td>3</td><td>Resource group</td><td><code>az104-rg4</code></td></tr><tr><td>3</td><td>Name</td><td><code>asg-web</code></td></tr><tr><td>3</td><td>Region</td><td><code>East US</code></td></tr><tr><td>3</td><td>Resource group</td><td><code>az104-rg4</code></td></tr><tr><td>3</td><td>Name</td><td><code>myNSGSecure</code></td></tr><tr><td>3</td><td>Region</td><td><code>East US</code></td></tr><tr><td>3</td><td>Virtual network</td><td><code>CoreServicesVnet (az104-rg4)</code></td></tr><tr><td>3</td><td>Subnet</td><td><code>SharedServicesSubnet</code></td></tr><tr><td>3</td><td>Added</td><td><code>SharedServicesSubnet · CoreServicesVnet</code></td></tr><tr><td>3</td><td>Source</td><td><code>Application security group</code></td></tr><tr><td>3</td><td>Source application security groups</td><td><code>asg-web</code></td></tr><tr><td>3</td><td>Source port ranges</td><td><code>*</code></td></tr><tr><td>3</td><td>Destination</td><td><code>Any</code></td></tr><tr><td>3</td><td>Service</td><td><code>Custom</code></td></tr><tr><td>3</td><td>Destination port ranges</td><td><code>80,443</code></td></tr><tr><td>3</td><td>Protocol</td><td><code>TCP</code></td></tr><tr><td>3</td><td>Action</td><td><code>Allow</code></td></tr><tr><td>3</td><td>Priority</td><td><code>100</code></td></tr><tr><td>3</td><td>Name</td><td><code>AllowASG</code></td></tr><tr><td>3</td><td>Added</td><td><code>100 · AllowASG · 80,443 · TCP · asg-web · Allow</code></td></tr><tr><td>3</td><td>Source</td><td><code>Any</code></td></tr><tr><td>3</td><td>Source port ranges</td><td><code>*</code></td></tr><tr><td>3</td><td>Destination</td><td><code>Service tag</code></td></tr><tr><td>3</td><td>Destination service tag</td><td><code>Internet</code></td></tr><tr><td>3</td><td>Service</td><td><code>Custom</code></td></tr><tr><td>3</td><td>Destination port ranges</td><td><code>*</code></td></tr><tr><td>3</td><td>Protocol</td><td><code>Any</code></td></tr><tr><td>3</td><td>Action</td><td><code>Deny</code></td></tr><tr><td>3</td><td>Priority</td><td><code>4096</code></td></tr><tr><td>3</td><td>Name</td><td><code>DenyInternetOutbound</code></td></tr><tr><td>3</td><td>Added</td><td><code>4096 · DenyInternetOutbound · Internet · Deny</code></td></tr><tr><td>4</td><td>Resource group</td><td><code>az104-rg4</code></td></tr><tr><td>4</td><td>Name</td><td><code>contosoxyz104.com</code></td></tr><tr><td>4</td><td>Name</td><td><code>www</code></td></tr><tr><td>4</td><td>Type</td><td><code>A</code></td></tr><tr><td>4</td><td>Alias record set</td><td><code>No</code></td></tr><tr><td>4</td><td>TTL</td><td><code>1</code></td></tr><tr><td>4</td><td>IP address</td><td><code>10.1.1.4</code></td></tr><tr><td>4</td><td>Resource group</td><td><code>az104-rg4</code></td></tr><tr><td>4</td><td>Name</td><td><code>private.contoso.com</code></td></tr><tr><td>4</td><td>Region</td><td><code>East US</code></td></tr><tr><td>4</td><td>Link name</td><td><code>manufacturing-link</code></td></tr><tr><td>4</td><td>Virtual network</td><td><code>ManufacturingVnet</code></td></tr><tr><td>4</td><td>Name</td><td><code>sensorvm</code></td></tr><tr><td>4</td><td>Type</td><td><code>A</code></td></tr><tr><td>4</td><td>TTL</td><td><code>1</code></td></tr><tr><td>4</td><td>IP address</td><td><code>10.1.1.4</code></td></tr><tr><td>4</td><td>Added</td><td><code>sensorvm · A · 1 · 10.1.1.4</code></td></tr></tbody></table></section>
+<section class="lw-s" id="sources"><h2>Sources</h2><p>Lab: <a href="https://github.com/MicrosoftLearning/AZ-104-MicrosoftAzureAdministrator/blob/master/Instructions/Labs/LAB_04-Implement_Virtual_Networking.md" target="_blank" rel="noopener noreferrer">Lab 04: Implement Virtual Networking</a>. Version checked: cec9e1f · "UI changes and step clarification" · shown as 2 months ago. Read on 2026-11-27.</p><ul><li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview" target="_blank" rel="noopener noreferrer">What is Azure Virtual Network?</a> (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview" target="_blank" rel="noopener noreferrer">Azure network security groups overview</a>, updated 2025-07-15 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups" target="_blank" rel="noopener noreferrer">Azure application security groups overview</a>, updated 2025-07-25 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/azure/dns/dns-overview" target="_blank" rel="noopener noreferrer">Azure DNS overview</a> (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/azure/dns/private-dns-privatednszone" target="_blank" rel="noopener noreferrer">Azure Private DNS zone overview</a>, updated 2026-06-22 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/deploy-what-if" target="_blank" rel="noopener noreferrer">Template deployment what-if</a>, updated 2026-06-26 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/lock-resources" target="_blank" rel="noopener noreferrer">Lock your Azure resources</a>, updated 2025-02-06 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/delete-resource-group" target="_blank" rel="noopener noreferrer">Delete resource groups and resources</a>, updated 2026-02-27 (read 2026-11-27)</li></ul><p>Screens are simplified recreations; check every step against the official lab before you teach it.</p></section>
+</main>
+<footer class="lw-foot"><svg class="lw-logo" role="img" aria-label="Microsoft" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-496 -888 1576 336"><path fill="#737373" fill-rule="evenodd" d="M112 -821 C112 -821 112 -821 159 -821 C159 -821 159 -821 159 -619 C159 -619 159 -619 125 -619 C125 -619 125 -619 125 -747 C125 -756 125 -769 126 -784 C126 -784 126 -784 126 -784 C124 -778 123 -771 121 -768 C121 -768 121 -768 61 -619 C61 -619 61 -619 38 -619 C38 -619 38 -619 -22 -766 C-23 -770 -25 -776 -27 -784 C-27 -784 -27 -784 -28 -784 C-27 -780 -27 -776 -27 -771 C-26 -760 -26 -751 -26 -743 C-26 -743 -26 -743 -26 -619 C-26 -619 -26 -619 -59 -619 C-59 -619 -59 -619 -59 -821 C-59 -821 -59 -821 -9 -821 C-9 -821 -9 -821 41 -694 C46 -683 49 -674 50 -668 C50 -668 50 -668 51 -668 C51 -668 51 -668 60 -694 Z M192 -619 C226 -619 226 -619 226 -619 C226 -764 226 -764 226 -764 C192 -764 192 -764 192 -764 C192 -619 192 -619 192 -619 Z M210 -825 C204 -825 199 -823 195 -819 C191 -816 189 -811 189 -805 C189 -800 191 -795 195 -791 C199 -788 204 -786 210 -786 C215 -786 220 -788 224 -791 C228 -795 230 -800 230 -805 C230 -811 228 -815 224 -819 C220 -823 215 -825 210 -825 Z M346 -765 C340 -767 334 -767 327 -767 C312 -767 298 -764 286 -757 C274 -751 265 -741 259 -729 C253 -717 250 -703 250 -688 C250 -674 253 -662 259 -651 C265 -640 273 -631 284 -625 C295 -619 307 -616 321 -616 C337 -616 351 -619 362 -625 C363 -626 363 -626 363 -626 C363 -657 363 -657 363 -657 C361 -656 361 -656 361 -656 C356 -652 351 -649 345 -647 C339 -645 333 -644 328 -644 C315 -644 304 -648 296 -656 C289 -665 285 -676 285 -691 C285 -705 289 -717 297 -726 C305 -735 316 -739 329 -739 C340 -739 351 -735 361 -728 C363 -727 363 -727 363 -727 C363 -760 363 -760 363 -760 C362 -760 362 -760 362 -760 C358 -762 353 -764 346 -765 Z M458 -766 C450 -766 442 -764 436 -758 C430 -753 426 -747 423 -739 C422 -739 422 -739 422 -739 C422 -764 422 -764 422 -764 C388 -764 388 -764 388 -764 C388 -619 388 -619 388 -619 C422 -619 422 -619 422 -619 C422 -693 422 -693 422 -693 C422 -706 425 -716 431 -724 C436 -732 444 -736 453 -736 C456 -736 459 -735 463 -734 C467 -733 469 -732 471 -731 C472 -730 472 -730 472 -730 C472 -764 472 -764 472 -764 C472 -764 472 -764 472 -764 C469 -766 464 -766 458 -766 Z M551 -767 C573 -767 591 -761 604 -747 C616 -734 623 -716 623 -693 C623 -670 616 -651 602 -637 C589 -623 570 -616 547 -616 C525 -616 507 -623 494 -636 C481 -649 474 -667 474 -690 C474 -714 481 -733 494 -747 C508 -760 527 -767 551 -767 Z M578 -656 C584 -664 587 -676 587 -692 C587 -707 584 -719 577 -727 C570 -735 561 -739 549 -739 C537 -739 527 -735 520 -727 C513 -718 509 -706 509 -691 C509 -676 513 -664 520 -656 C527 -648 537 -644 549 -644 C562 -644 571 -648 578 -656 Z M698 -704 C687 -708 680 -712 678 -715 C675 -717 673 -721 673 -726 C673 -730 675 -733 679 -736 C682 -739 687 -740 693 -740 C699 -740 705 -739 711 -738 C717 -736 722 -733 726 -731 C727 -730 727 -730 727 -730 C727 -761 727 -761 727 -761 C727 -761 727 -761 727 -761 C723 -763 718 -764 711 -766 C705 -767 699 -767 694 -767 C678 -767 665 -763 655 -755 C644 -747 639 -736 639 -723 C639 -716 640 -710 642 -705 C645 -700 648 -695 653 -692 C657 -688 664 -684 674 -680 C681 -677 687 -674 691 -672 C695 -670 697 -668 699 -665 C700 -663 701 -661 701 -657 C701 -648 694 -643 679 -643 C673 -643 667 -644 660 -646 C653 -649 646 -652 641 -656 C639 -657 639 -657 639 -657 C639 -624 639 -624 639 -624 C640 -624 640 -624 640 -624 C644 -621 651 -620 658 -618 C665 -617 672 -616 677 -616 C695 -616 709 -620 719 -628 C730 -637 735 -648 735 -661 C735 -671 732 -679 727 -686 C721 -693 711 -699 698 -704 Z M826 -767 C849 -767 867 -761 879 -747 C892 -734 898 -716 898 -693 C898 -670 892 -651 878 -637 C865 -623 846 -616 823 -616 C801 -616 783 -623 770 -636 C757 -649 750 -667 750 -690 C750 -714 757 -733 770 -747 C784 -760 803 -767 826 -767 Z M853 -656 C860 -664 863 -676 863 -692 C863 -707 860 -719 853 -727 C846 -735 837 -739 825 -739 C812 -739 803 -735 796 -727 C789 -718 785 -706 785 -691 C785 -676 789 -664 796 -656 C803 -648 812 -644 825 -644 C837 -644 847 -648 853 -656 Z M1080 -736 C1080 -764 1080 -764 1080 -764 C1045 -764 1045 -764 1045 -764 C1045 -807 1045 -807 1045 -807 C1044 -807 1044 -807 1044 -807 C1012 -797 1012 -797 1012 -797 C1011 -796 1011 -796 1011 -796 C1011 -764 1011 -764 1011 -764 C960 -764 960 -764 960 -764 C960 -782 960 -782 960 -782 C960 -790 962 -797 966 -801 C969 -806 975 -808 981 -808 C986 -808 991 -807 996 -804 C998 -804 998 -804 998 -804 C998 -833 998 -833 998 -833 C997 -833 997 -833 997 -833 C992 -835 986 -836 978 -836 C968 -836 959 -833 951 -829 C943 -825 937 -819 932 -811 C928 -803 926 -794 926 -784 C926 -764 926 -764 926 -764 C902 -764 902 -764 902 -764 C902 -736 902 -736 902 -736 C926 -736 926 -736 926 -736 C926 -619 926 -619 926 -619 C960 -619 960 -619 960 -619 C960 -736 960 -736 960 -736 C1011 -736 1011 -736 1011 -736 C1011 -662 1011 -662 1011 -662 C1011 -631 1025 -616 1054 -616 C1059 -616 1063 -616 1068 -617 C1074 -619 1077 -620 1079 -621 C1080 -621 1080 -621 1080 -621 C1080 -649 1080 -649 1080 -649 C1078 -648 1078 -648 1078 -648 C1076 -647 1074 -646 1071 -645 C1068 -644 1066 -644 1064 -644 C1058 -644 1053 -646 1050 -649 C1047 -653 1045 -659 1045 -668 C1045 -736 1045 -736 1045 -736 Z"/><path fill="#F25022" fill-rule="evenodd" d="M-336 -728 L-496 -728 L-496 -888 L-336 -888 L-336 -728 L-336 -728 Z"/><path fill="#7FBA00" fill-rule="evenodd" d="M-160 -728 L-319 -728 L-319 -888 L-160 -888 L-160 -728 L-160 -728 Z"/><path fill="#00A4EF" fill-rule="evenodd" d="M-336 -552 L-496 -552 L-496 -712 L-336 -712 L-336 -552 L-336 -552 Z"/><path fill="#FFB900" fill-rule="evenodd" d="M-160 -552 L-319 -552 L-319 -712 L-160 -712 L-160 -552 L-160 -552 Z"/></svg><p>Screens in the walkthrough are simplified recreations of the product, not screenshots, and the real interface can differ. The persona, company, times and data are fictitious and illustrative.</p><p class="lw-ai">Created with AI assistance from the official lab instructions and Microsoft Learn; reviewed by your trainer.</p><p>Not an official Microsoft or GitHub publication. Always follow the current official lab instructions.</p></footer>
+<div id="lw-presenter" role="region" aria-label="Presenter walkthrough">
+<div id="lw-stagebox"><div id="lw-stage" role="img" aria-label="Simplified recreation, not a screenshot">
+<div id="lw-scene" aria-hidden="true"></div>
+<div id="lw-ring" aria-hidden="true"></div>
+<svg id="lw-cursor" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div></div>
+<div class="lw-caption">
+<div class="lw-captext" aria-live="polite" aria-atomic="true"><p id="lw-cap-step"></p><p id="lw-cap-title"></p><p id="lw-cap-sub"></p></div>
+<div id="lw-cap-copy" class="lw-hidden"><b>Paste this</b><pre id="lw-cap-copytext"></pre><button type="button" class="lw-copy" data-copy="lw-cap-copytext">Copy</button></div>
+</div>
+<div class="lw-controls" role="toolbar" aria-label="Walkthrough controls">
+<label for="lw-jump" class="lw-offscreen">Section</label><select id="lw-jump" title="Jump to an exercise"><option value="ex1">Exercise 1: Create a virtual network with subnets in the portal</option><option value="ex2">Exercise 2: Create a virtual network from a template</option><option value="ex3">Exercise 3: Control traffic with an application security group and a network security group</option><option value="ex4">Exercise 4: Configure public and private Azure DNS zones</option></select>
+<button id="lw-back" type="button" aria-keyshortcuts="ArrowLeft" title="Back (←)">Back</button>
+<button id="lw-replay" type="button" aria-keyshortcuts="R" title="Replay this step (R)">Replay</button>
+<button id="lw-next" type="button" class="lw-primary" aria-keyshortcuts="ArrowRight Space" title="Next (→ or Space)">Next</button>
+<button id="lw-auto" type="button" aria-pressed="false" aria-keyshortcuts="A" title="Auto-play (A)">Auto-play</button>
+<label for="lw-speed" class="lw-offscreen">Speed</label><select id="lw-speed" title="Speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="lw-full" type="button" aria-keyshortcuts="F" title="Full screen (F)">Full screen</button>
+<button type="button" data-mode="guide" aria-pressed="false">Guide</button>
+<a href="index.html">Storyline</a>
+<span class="lw-keys">→ next · ← back · R replay · A auto · F full screen</span>
+</div>
+</div>
+<div id="lw-sr" class="lw-offscreen" aria-live="polite"></div>
+<script type="application/json" id="lw-data">{"lab":{"id":"az104-lab04","version":1,"title":"Implement virtual networking","number":"04","course":"AZ-104"},"storageKey":"mtt-lw:az-104-lab04-walkthrough:az104-lab04:v1","scenes":{"sc-home":{"id":"sc-home","type":"azure.home","title":"Azure portal home","props":{"services":[{"id":"svc-vnets","label":"Virtual networks"},{"id":"svc-rg","label":"Resource groups"},{"id":"svc-dns","label":"DNS zones"}]}},"sc-vnets":{"id":"sc-vnets","type":"azure.blade","title":"Virtual networks list","props":{"title":"Virtual networks","kind":"Service","breadcrumb":"Home","commands":[{"id":"cmd-create","label":"+ Create","kind":"primary"}],"table":{"id":"t-vnets","columns":["Name","Resource group","Location"],"rows":[]}}},"sc-create-vnet":{"id":"sc-create-vnet","type":"azure.create","title":"Create virtual network","props":{"breadcrumb":"Home \u003e Virtual networks","title":"Create virtual network","tabs":[{"id":"tab-basics","label":"Basics","fields":[{"label":"Subscription","value":"Your lab subscription","type":"select","id":"subscription"},{"label":"Resource group","type":"select","id":"resource-group"},{"label":"Name","id":"name"},{"label":"Region","type":"select","id":"region"}]},{"id":"tab-security","label":"Security","note":"Leave the defaults."},{"id":"tab-address","label":"Address space","fields":[{"label":"IPv4 address space","value":"10.0.0.0/16","id":"ipv4-address-space"}],"buttons":[{"id":"add-subnet","label":"+ Add a subnet"}],"table":{"id":"t-subnets","columns":["Subnet","Starting address","Size"],"rows":[{"id":"row-default","cells":["default","10.0.0.0","/24"]},{"id":"row-shared","cells":["SharedServicesSubnet","10.20.10.0","/24"],"hidden":true},{"id":"row-db","cells":["DatabaseSubnet","10.20.20.0","/24"],"hidden":true}]}},{"id":"tab-tags","label":"Tags","note":"No tags needed."},{"id":"tab-review","label":"Review + create"}],"notice":{"id":"deployed","text":"Your deployment is complete","hidden":true}}},"sc-core-blade":{"id":"sc-core-blade","type":"azure.blade","title":"CoreServicesVnet: Subnets","props":{"title":"CoreServicesVnet","kind":"Virtual network","breadcrumb":"Home \u003e CoreServicesVnet","menu":[{"id":"m-overview","label":"Overview"},{"group":"Settings"},{"id":"m-space","label":"Address space"},{"id":"m-subnets","label":"Subnets"},{"group":"Automation"},{"id":"m-export","label":"Export template"}],"essentials":[{"label":"Resource group","value":"az104-rg4","id":"resource-group"},{"label":"Location","value":"East US","id":"location"},{"label":"Address space","value":"10.20.0.0/16","id":"address-space"}],"table":{"id":"t-core","columns":["Name","IPv4","Network security group"],"rows":[{"id":"row-core-shared","cells":["SharedServicesSubnet","10.20.10.0/24","-"]},{"id":"row-core-db","cells":["DatabaseSubnet","10.20.20.0/24","-"]}]}}},"sc-vscode":{"id":"sc-vscode","type":"vscode.editor","title":"template.json in Visual Studio Code","props":{"files":[{"id":"f-template","label":"template.json"},{"id":"f-params","label":"parameters.json"}],"open":"template.json (values to replace, simplified)","code":[{"id":"l-name","label":"CoreServicesVnet","text":"\"CoreServicesVnet\""},{"id":"l-space","label":"10.20.0.0/16","text":"\"10.20.0.0/16\""},{"id":"l-sub1","label":"SharedServicesSubnet","text":"\"SharedServicesSubnet\""},{"id":"l-pre1","label":"10.20.10.0/24","text":"\"10.20.10.0/24\""},{"id":"l-sub2","label":"DatabaseSubnet","text":"\"DatabaseSubnet\""},{"id":"l-pre2","label":"10.20.20.0/24","text":"\"10.20.20.0/24\""}]}},"sc-custom":{"id":"sc-custom","type":"azure.create","title":"Custom deployment","props":{"breadcrumb":"Home \u003e Deploy a custom template","title":"Custom deployment","tabs":[{"id":"tab-basics","label":"Basics","note":"Template loaded from template.json; parameters from parameters.json.","fields":[{"label":"Resource group","type":"select","id":"resource-group"},{"label":"Region","value":"East US","type":"select","id":"region"}],"buttons":[{"id":"edit-template","label":"Edit template"},{"id":"edit-params","label":"Edit parameters"}]},{"id":"tab-review","label":"Review + create"}],"notice":{"id":"deployed2","text":"Your deployment is complete","hidden":true}}},"sc-mfg-blade":{"id":"sc-mfg-blade","type":"azure.blade","title":"ManufacturingVnet: Subnets","props":{"title":"ManufacturingVnet","kind":"Virtual network","breadcrumb":"Home \u003e ManufacturingVnet","menu":[{"id":"m-overview","label":"Overview"},{"group":"Settings"},{"id":"m-space","label":"Address space"},{"id":"m-subnets","label":"Subnets"}],"essentials":[{"label":"Resource group","value":"az104-rg4","id":"resource-group"},{"label":"Address space","value":"10.30.0.0/16","id":"address-space"}],"table":{"id":"t-mfg","columns":["Name","IPv4"],"rows":[{"id":"row-s1","cells":["SensorSubnet1","10.30.20.0/24"]},{"id":"row-s2","cells":["SensorSubnet2","10.30.21.0/24"]}]}}},"sc-create-asg":{"id":"sc-create-asg","type":"azure.create","title":"Create application security group","props":{"breadcrumb":"Home \u003e Application security groups","title":"Create an application security group","tabs":[{"id":"tab-basics","label":"Basics","fields":[{"label":"Resource group","type":"select","id":"resource-group"},{"label":"Name","id":"name"},{"label":"Region","type":"select","id":"region"}]},{"id":"tab-review","label":"Review + create"}]}},"sc-create-nsg":{"id":"sc-create-nsg","type":"azure.create","title":"Create network security group","props":{"breadcrumb":"Home \u003e Network security groups","title":"Create network security group","tabs":[{"id":"tab-basics","label":"Basics","fields":[{"label":"Resource group","type":"select","id":"resource-group"},{"label":"Name","id":"name"},{"label":"Region","type":"select","id":"region"}]},{"id":"tab-review","label":"Review + create"}]}},"sc-nsg-subnets":{"id":"sc-nsg-subnets","type":"azure.blade","title":"myNSGSecure: Subnets","props":{"title":"myNSGSecure","kind":"Network security group","breadcrumb":"Home \u003e myNSGSecure","menu":[{"id":"m-overview","label":"Overview"},{"group":"Settings"},{"id":"m-in","label":"Inbound security rules"},{"id":"m-out","label":"Outbound security rules"},{"id":"m-subnets","label":"Subnets","active":true}],"commands":[{"id":"cmd-associate","label":"Associate"}],"table":{"id":"t-assoc","columns":["Name","Virtual network"],"rows":[{"id":"row-assoc","cells":["SharedServicesSubnet","CoreServicesVnet"],"hidden":true}]},"panel":{"id":"p-assoc","title":"Associate subnet","hidden":true,"fields":[{"label":"Virtual network","type":"select","id":"virtual-network"},{"label":"Subnet","type":"select","id":"subnet"}],"buttons":[{"id":"assoc-ok","label":"OK","kind":"primary"}]}}},"sc-nsg-in":{"id":"sc-nsg-in","type":"azure.blade","title":"myNSGSecure: Inbound security rules","props":{"title":"myNSGSecure","kind":"Network security group","breadcrumb":"Home \u003e myNSGSecure","menu":[{"id":"m-overview","label":"Overview"},{"group":"Settings"},{"id":"m-in","label":"Inbound security rules","active":true},{"id":"m-out","label":"Outbound security rules"},{"id":"m-subnets","label":"Subnets"}],"commands":[{"id":"cmd-add-in","label":"+ Add"}],"table":{"id":"t-in","columns":["Priority","Name","Port","Protocol","Source","Action"],"rows":[{"id":"row-allowasg","cells":["100","AllowASG","80,443","TCP","asg-web","Allow"],"hidden":true},{"id":"row-in-vnet","cells":["65000","AllowVNetInBound","Any","Any","VirtualNetwork","Allow"]},{"id":"row-in-lb","cells":["65001","AllowAzureLoadBalancerInBound","Any","Any","AzureLoadBalancer","Allow"]},{"id":"row-in-deny","cells":["65500","DenyAllInbound","Any","Any","Any","Deny"]}]},"panel":{"id":"p-in","title":"Add inbound security rule","hidden":true,"fields":[{"label":"Source","type":"select","id":"source"},{"label":"Source application security groups","type":"select","id":"source-application-security-groups"},{"label":"Source port ranges","id":"source-port-ranges"},{"label":"Destination","type":"select","id":"destination"},{"label":"Service","type":"select","id":"service"},{"label":"Destination port ranges","id":"destination-port-ranges"},{"label":"Protocol","type":"select","id":"protocol"},{"label":"Action","type":"select","id":"action"},{"label":"Priority","id":"priority"},{"label":"Name","id":"name"}],"buttons":[{"id":"in-add","label":"Add","kind":"primary"}]}}},"sc-nsg-out":{"id":"sc-nsg-out","type":"azure.blade","title":"myNSGSecure: Outbound security rules","props":{"title":"myNSGSecure","kind":"Network security group","breadcrumb":"Home \u003e myNSGSecure","menu":[{"id":"m-overview","label":"Overview"},{"group":"Settings"},{"id":"m-in","label":"Inbound security rules"},{"id":"m-out","label":"Outbound security rules","active":true},{"id":"m-subnets","label":"Subnets"}],"commands":[{"id":"cmd-add-out","label":"+ Add"}],"table":{"id":"t-out","columns":["Priority","Name","Destination","Action"],"rows":[{"id":"row-deny","cells":["4096","DenyInternetOutbound","Internet","Deny"],"hidden":true},{"id":"row-out-vnet","cells":["65000","AllowVnetOutBound","VirtualNetwork","Allow"]},{"id":"row-allowinternet","cells":["65001","AllowInternetOutBound","Internet","Allow"]},{"id":"row-out-deny","cells":["65500","DenyAllOutBound","Any","Deny"]}]},"panel":{"id":"p-out","title":"Add outbound security rule","hidden":true,"fields":[{"label":"Source","type":"select","id":"source"},{"label":"Source port ranges","id":"source-port-ranges"},{"label":"Destination","type":"select","id":"destination"},{"label":"Destination service tag","type":"select","id":"destination-service-tag"},{"label":"Service","type":"select","id":"service"},{"label":"Destination port ranges","id":"destination-port-ranges"},{"label":"Protocol","type":"select","id":"protocol"},{"label":"Action","type":"select","id":"action"},{"label":"Priority","id":"priority"},{"label":"Name","id":"name"}],"buttons":[{"id":"out-add","label":"Add","kind":"primary"}]}}},"sc-create-dns":{"id":"sc-create-dns","type":"azure.create","title":"Create DNS zone","props":{"breadcrumb":"Home \u003e DNS zones","title":"Create DNS zone","tabs":[{"id":"tab-basics","label":"Basics","note":"contoso.com is reserved: use a unique name.","fields":[{"label":"Resource group","type":"select","id":"resource-group"},{"label":"Name","id":"name"}]},{"id":"tab-review","label":"Review + create"}]}},"sc-dns":{"id":"sc-dns","type":"azure.blade","title":"Public DNS zone","props":{"title":"contosoxyz104.com","kind":"DNS zone","breadcrumb":"Home \u003e contosoxyz104.com","menu":[{"id":"m-overview","label":"Overview","active":true},{"group":"DNS Management"},{"id":"m-records","label":"Recordsets"}],"commands":[{"id":"cmd-add-rec","label":"+ Add"}],"list":[{"id":"ns1","label":"Name server 1","desc":"Copy the value shown on your zone's Overview"},{"id":"ns2","label":"Name server 2"},{"id":"ns3","label":"Name server 3"},{"id":"ns4","label":"Name server 4"}],"panel":{"id":"p-rec","title":"Add record set","hidden":true,"fields":[{"label":"Name","id":"name"},{"label":"Type","type":"select","id":"type"},{"label":"Alias record set","type":"toggle","value":"No","id":"alias-record-set"},{"label":"TTL","id":"ttl"},{"label":"IP address","id":"ip-address"}],"buttons":[{"id":"rec-add","label":"Add","kind":"primary"}]}}},"sc-shell":{"id":"sc-shell","type":"azure.cloudshell","title":"Cloud Shell","props":{"shell":"Bash","title":"Test name resolution","lines":[{"id":"out-1","kind":"out","text":"Name:    www.contosoxyz104.com","hidden":true},{"id":"out-2","kind":"out","text":"Address: 10.1.1.4","hidden":true}]}},"sc-create-pdns":{"id":"sc-create-pdns","type":"azure.create","title":"Create private DNS zone","props":{"breadcrumb":"Home \u003e Private DNS zones","title":"Create private DNS zone","tabs":[{"id":"tab-basics","label":"Basics","fields":[{"label":"Resource group","type":"select","id":"resource-group"},{"label":"Name","id":"name"},{"label":"Region","type":"select","id":"region"}]},{"id":"tab-review","label":"Review + create"}]}},"sc-pdns":{"id":"sc-pdns","type":"azure.blade","title":"Private DNS zone","props":{"title":"private.contoso.com","kind":"Private DNS zone","breadcrumb":"Home \u003e private.contoso.com","menu":[{"id":"m-overview","label":"Overview","active":true},{"group":"DNS Management"},{"id":"m-links","label":"Virtual network links"},{"id":"m-records","label":"Recordsets"}],"list":[{"id":"no-ns","label":"Name servers","desc":"None listed"}],"commands":[{"id":"cmd-add-link","label":"+ Add"}],"panel":{"id":"p-link","title":"Add virtual network link","hidden":true,"fields":[{"label":"Link name","id":"link-name"},{"label":"Virtual network","type":"select","id":"virtual-network"}],"buttons":[{"id":"link-ok","label":"Create","kind":"primary"}]}}},"sc-pdns-rec":{"id":"sc-pdns-rec","type":"azure.blade","title":"Private DNS zone: Recordsets","props":{"title":"private.contoso.com","kind":"Private DNS zone","breadcrumb":"Home \u003e private.contoso.com","menu":[{"id":"m-overview","label":"Overview"},{"group":"DNS Management"},{"id":"m-links","label":"Virtual network links"},{"id":"m-records","label":"Recordsets","active":true}],"table":{"id":"t-prec","columns":["Name","Type","TTL","Value"],"rows":[{"id":"row-sensorvm","cells":["sensorvm","A","1","10.1.1.4"],"hidden":true}]},"panel":{"id":"p-prec","title":"Add record set","fields":[{"label":"Name","id":"name"},{"label":"Type","type":"select","id":"type"},{"label":"TTL","id":"ttl"},{"label":"IP address","id":"ip-address"}],"buttons":[{"id":"prec-add","label":"Add","kind":"primary"}]}}}},"steps":[{"id":"ex1-s1","exercise":"ex1","scene":"sc-home","action":"type","target":"search","caption":"Search for Virtual networks","sub":"","copy":null,"text":"Virtual networks","menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex1-s2","exercise":"ex1","scene":"sc-vnets","action":"click","target":"cmd-create","caption":"Select + Create","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex1-s3","exercise":"ex1","scene":"sc-create-vnet","action":"fill","target":null,"caption":"Fill in Resource group, Name and Region on Basics","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Resource group","value":"az104-rg4","fill":null},{"label":"Name","value":"CoreServicesVnet","fill":null},{"label":"Region","value":"(US) East US","fill":null}]},{"id":"ex1-s4","exercise":"ex1","scene":"sc-create-vnet","action":"fill","target":null,"caption":"Set the IPv4 address space to 10.20.0.0/16","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"IPv4 address space","value":"10.20.0.0/16","fill":null}]},{"id":"ex1-s5","exercise":"ex1","scene":"sc-create-vnet","action":"click","target":"add-subnet","caption":"Select + Add a subnet, then add both subnets","sub":"SharedServicesSubnet 10.20.10.0/24 and DatabaseSubnet 10.20.20.0/24; delete default.","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["row-shared","row-db"],"hide":["row-default"],"activate":null,"set":{}},{"id":"ex1-s6","exercise":"ex1","scene":"sc-create-vnet","action":"click","target":"review-create","caption":"Select Review + create and check every value","sub":"Validation runs before anything is created.","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex1-s7","exercise":"ex1","scene":"sc-create-vnet","action":"click","target":"create","caption":"Select Create","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["deployed"],"hide":[],"activate":null,"set":{}},{"id":"ex1-s8","exercise":"ex1","scene":"sc-core-blade","action":"click","target":"m-subnets","caption":"Open Subnets under Settings","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"SharedServicesSubnet (10.20.10.0/24) and DatabaseSubnet (10.20.20.0/24) are listed","check":"chk-subnets"},{"id":"ex1-s9","exercise":"ex1","scene":"sc-core-blade","action":"show","target":"row-core-shared","caption":"A /24 subnet such as SharedServicesSubnet","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"251 usable addresses in each /24 subnet","check":"chk-usable"},{"id":"ex1-s10","exercise":"ex1","scene":"sc-core-blade","action":"click","target":"m-export","caption":"Select Export template and download both files","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex2-s1","exercise":"ex2","scene":"sc-vscode","action":"type","target":"l-name","caption":"Replace CoreServicesVnet with ManufacturingVnet","sub":"Then 10.20.0.0 becomes 10.30.0.0.","copy":null,"text":"\"ManufacturingVnet\"","menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{"l-space":"\"10.30.0.0/16\""}},{"id":"ex2-s2","exercise":"ex2","scene":"sc-vscode","action":"type","target":"l-sub1","caption":"Rename SharedServicesSubnet and the other subnet values","sub":"SensorSubnet1 10.30.20.0/24 and SensorSubnet2 10.30.21.0/24.","copy":null,"text":"\"SensorSubnet1\"","menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{"l-pre1":"\"10.30.20.0/24\"","l-sub2":"\"SensorSubnet2\"","l-pre2":"\"10.30.21.0/24\""}},{"id":"ex2-s4","exercise":"ex2","scene":"sc-custom","action":"click","target":"edit-template","caption":"Select Edit template to load template.json","sub":"Then Edit parameters to load parameters.json.","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex2-s5","exercise":"ex2","scene":"sc-custom","action":"fill","target":null,"caption":"Check Resource group is az104-rg4","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Resource group","value":"az104-rg4","fill":null}]},{"id":"ex2-s6","exercise":"ex2","scene":"sc-custom","action":"click","target":"review-create","caption":"Select Review + create, then Create","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["deployed2"],"hide":[],"activate":null,"set":{}},{"id":"ex2-s7","exercise":"ex2","scene":"sc-mfg-blade","action":"click","target":"m-subnets","caption":"Open Subnets of ManufacturingVnet","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"SensorSubnet1 (10.30.20.0/24) and SensorSubnet2 (10.30.21.0/24) are listed","check":"chk-manufacturing"},{"id":"ex3-s1","exercise":"ex3","scene":"sc-create-asg","action":"fill","target":null,"caption":"Fill in Resource group, Name asg-web and Region","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Resource group","value":"az104-rg4","fill":null},{"label":"Name","value":"asg-web","fill":null},{"label":"Region","value":"East US","fill":null}]},{"id":"ex3-s2","exercise":"ex3","scene":"sc-create-nsg","action":"fill","target":null,"caption":"Fill in Resource group, Name myNSGSecure and Region","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Resource group","value":"az104-rg4","fill":null},{"label":"Name","value":"myNSGSecure","fill":null},{"label":"Region","value":"East US","fill":null}]},{"id":"ex3-s3","exercise":"ex3","scene":"sc-nsg-subnets","action":"click","target":"cmd-associate","caption":"Select Associate","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["p-assoc"],"hide":[],"activate":null,"set":{}},{"id":"ex3-s4","exercise":"ex3","scene":"sc-nsg-subnets","action":"fill","target":null,"caption":"Choose the Virtual network and Subnet, then OK","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["row-assoc"],"hide":[],"activate":null,"set":{},"fields":[{"label":"Virtual network","value":"CoreServicesVnet (az104-rg4)","fill":null},{"label":"Subnet","value":"SharedServicesSubnet","fill":null}]},{"id":"ex3-s5","exercise":"ex3","scene":"sc-nsg-in","action":"click","target":"cmd-add-in","caption":"Select + Add on Inbound security rules","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["p-in"],"hide":[],"activate":null,"set":{}},{"id":"ex3-s6","exercise":"ex3","scene":"sc-nsg-in","action":"fill","target":null,"caption":"Fill in the AllowASG rule: Source, ports, Priority and Name","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["row-allowasg"],"hide":["p-in"],"activate":null,"set":{},"fields":[{"label":"Source","value":"Application security group","fill":null},{"label":"Source application security groups","value":"asg-web","fill":null},{"label":"Source port ranges","value":"*","fill":null},{"label":"Destination","value":"Any","fill":null},{"label":"Service","value":"Custom","fill":null},{"label":"Destination port ranges","value":"80,443","fill":null},{"label":"Protocol","value":"TCP","fill":null},{"label":"Action","value":"Allow","fill":null},{"label":"Priority","value":"100","fill":null},{"label":"Name","value":"AllowASG","fill":null}],"expected":"AllowASG allows TCP 80,443 from asg-web at priority 100","check":"chk-rules"},{"id":"ex3-s7","exercise":"ex3","scene":"sc-nsg-out","action":"show","target":"row-allowinternet","caption":"Find AllowInternetOutBound at priority 65001","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"AllowInternetOutBound is listed at priority 65001 and can't be deleted: that's expected","check":"chk-default"},{"id":"ex3-s8","exercise":"ex3","scene":"sc-nsg-out","action":"click","target":"cmd-add-out","caption":"Select + Add on Outbound security rules","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["p-out"],"hide":[],"activate":null,"set":{}},{"id":"ex3-s9","exercise":"ex3","scene":"sc-nsg-out","action":"fill","target":null,"caption":"Fill in DenyInternetOutbound: Destination, Action and Priority","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["row-deny"],"hide":["p-out"],"activate":null,"set":{},"fields":[{"label":"Source","value":"Any","fill":null},{"label":"Source port ranges","value":"*","fill":null},{"label":"Destination","value":"Service tag","fill":null},{"label":"Destination service tag","value":"Internet","fill":null},{"label":"Service","value":"Custom","fill":null},{"label":"Destination port ranges","value":"*","fill":null},{"label":"Protocol","value":"Any","fill":null},{"label":"Action","value":"Deny","fill":null},{"label":"Priority","value":"4096","fill":null},{"label":"Name","value":"DenyInternetOutbound","fill":null}]},{"id":"ex3-s10","exercise":"ex3","scene":"sc-nsg-out","action":"show","target":"row-deny","caption":"DenyInternetOutbound comes first at priority 4096","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"DenyInternetOutbound (4096) is processed before AllowInternetOutBound (65001), so outbound internet traffic is denied","check":"chk-priority"},{"id":"ex4-s1","exercise":"ex4","scene":"sc-create-dns","action":"fill","target":null,"caption":"Fill in Resource group and a unique Name","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Resource group","value":"az104-rg4","fill":null},{"label":"Name","value":"contosoxyz104.com","fill":null}]},{"id":"ex4-s2","exercise":"ex4","scene":"sc-dns","action":"click","target":"ns1","caption":"Copy Name server 1 from Overview","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex4-s3","exercise":"ex4","scene":"sc-dns","action":"fill","target":null,"caption":"Fill in Name www, Type A, TTL and IP address","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["p-rec"],"hide":[],"activate":null,"set":{},"fields":[{"label":"Name","value":"www","fill":null},{"label":"Type","value":"A","fill":null},{"label":"Alias record set","value":"No","fill":null},{"label":"TTL","value":"1","fill":null},{"label":"IP address","value":"10.1.1.4","fill":null}]},{"id":"ex4-s4","exercise":"ex4","scene":"sc-shell","action":"type","target":"shell-input","caption":"Run nslookup at the Cloud Shell prompt","sub":"","copy":"nslookup www.contosoxyz104.com \u003cname server name you copied\u003e","text":"nslookup www.contosoxyz104.com \u003cname server name you copied\u003e","menu":null,"menuItem":false,"reveal":["out-1","out-2"],"hide":[],"activate":null,"set":{},"expected":"www.contosoxyz104.com (or your own zone name) resolves to 10.1.1.4","check":"chk-nslookup"},{"id":"ex4-s5","exercise":"ex4","scene":"sc-create-pdns","action":"fill","target":null,"caption":"Fill in Resource group, Name and Region","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Resource group","value":"az104-rg4","fill":null},{"label":"Name","value":"private.contoso.com","fill":null},{"label":"Region","value":"East US","fill":null}]},{"id":"ex4-s6","exercise":"ex4","scene":"sc-pdns","action":"show","target":"no-ns","caption":"Look for Name servers on Overview","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"No name server records are listed: that's expected for a private zone","check":"chk-private-ns"},{"id":"ex4-s7","exercise":"ex4","scene":"sc-pdns","action":"fill","target":null,"caption":"Fill in Link name and Virtual network","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["p-link"],"hide":[],"activate":null,"set":{},"fields":[{"label":"Link name","value":"manufacturing-link","fill":null},{"label":"Virtual network","value":"ManufacturingVnet","fill":null}]},{"id":"ex4-s8","exercise":"ex4","scene":"sc-pdns-rec","action":"fill","target":null,"caption":"Fill in Name sensorvm, Type A, TTL and IP address","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["row-sensorvm"],"hide":[],"activate":null,"set":{},"fields":[{"label":"Name","value":"sensorvm","fill":null},{"label":"Type","value":"A","fill":null},{"label":"TTL","value":"1","fill":null},{"label":"IP address","value":"10.1.1.4","fill":null}]}],"exercises":[{"id":"ex1","label":"Exercise 1: Create a virtual network with subnets in the portal","first":0},{"id":"ex2","label":"Exercise 2: Create a virtual network from a template","first":10},{"id":"ex3","label":"Exercise 3: Control traffic with an application security group and a network security group","first":16},{"id":"ex4","label":"Exercise 4: Configure public and private Azure DNS zones","first":26}]}</script>
+<script>/* mtt-lab-walkthrough - scene library.
+   Simplified, labelled recreations of product screens for the presenter walkthrough.
+   They are NOT screenshots or pixel copies: no product logos or icons, generic layout, plain labels.
+   Every element a step can target carries data-id (stable id) and data-label (the words a caption uses).
+   The registry below is read by scripts/lab_check.py (between the REGISTRY markers): keep it valid JSON. */
+var LW_REGISTRY = /*REGISTRY*/{
+  "m365-copilot.chat": {"app": "Microsoft Copilot", "url": "m365.cloud.microsoft/chat",
+    "about": "Copilot app: left rail, agents list (each card has a More options button), chat and prompt box",
+    "implicit": {"new-agent": "New agent", "prompt": "Message Copilot", "send": "Send"},
+    "derived": {"agents": [["-more", "More options"]]},
+    "defaults": {"nav": [{"id": "nav-chat", "label": "Chat"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-create", "label": "Create"}]},
+    "props": "nav, agents[{id,label,desc}], messages[{id,who,text,hidden}]"},
+  "m365-copilot.agent-builder": {"app": "Agent Builder", "url": "m365.cloud.microsoft/chat",
+    "about": "Agent Builder: Describe / Configure tabs, configuration fields, preview chat",
+    "implicit": {"tab-describe": "Describe", "tab-configure": "Configure", "create": "Create", "more": "More options", "prompt": "Ask a question", "send": "Send"},
+    "props": "fields[{id,label,value,type}], knowledge[{id,label}], messages"},
+  "copilot-studio.overview": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com",
+    "about": "Agent page, Overview: details (name, description, instructions), knowledge and tools summaries",
+    "implicit": {"test": "Test", "publish": "Publish", "settings": "Settings", "more": "More options", "edit-details": "Edit", "add-knowledge": "Add knowledge", "add-tool": "Add tool"},
+    "defaults": {"tabs": [{"id": "tab-overview", "label": "Overview"}, {"id": "tab-knowledge", "label": "Knowledge"}, {"id": "tab-tools", "label": "Tools"}, {"id": "tab-topics", "label": "Topics"}, {"id": "tab-activity", "label": "Activity"}, {"id": "tab-channels", "label": "Channels"}],
+                 "nav": [{"id": "nav-home", "label": "Home"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-workflows", "label": "Workflows"}, {"id": "nav-tools", "label": "Tools"}]},
+    "props": "agent, tabs, nav, fields, knowledge[{id,label,kind}], tools[{id,label,kind}]"},
+  "copilot-studio.knowledge": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Agent page, Knowledge tab: knowledge sources and their status",
+    "implicit": {"test": "Test", "publish": "Publish", "settings": "Settings", "more": "More options", "add-knowledge": "Add knowledge"},
+    "defaults": {"tabs": [{"id": "tab-overview", "label": "Overview"}, {"id": "tab-knowledge", "label": "Knowledge"}, {"id": "tab-tools", "label": "Tools"}, {"id": "tab-topics", "label": "Topics"}, {"id": "tab-activity", "label": "Activity"}, {"id": "tab-channels", "label": "Channels"}],
+                 "nav": [{"id": "nav-home", "label": "Home"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-workflows", "label": "Workflows"}, {"id": "nav-tools", "label": "Tools"}]},
+    "props": "agent, tabs, knowledge[{id,label,kind,status}]"},
+  "copilot-studio.tools": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Agent page, Tools tab: tools list and Add a tool",
+    "implicit": {"test": "Test", "publish": "Publish", "settings": "Settings", "more": "More options", "add-tool": "Add a tool"},
+    "defaults": {"tabs": [{"id": "tab-overview", "label": "Overview"}, {"id": "tab-knowledge", "label": "Knowledge"}, {"id": "tab-tools", "label": "Tools"}, {"id": "tab-topics", "label": "Topics"}, {"id": "tab-activity", "label": "Activity"}, {"id": "tab-channels", "label": "Channels"}],
+                 "nav": [{"id": "nav-home", "label": "Home"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-workflows", "label": "Workflows"}, {"id": "nav-tools", "label": "Tools"}]},
+    "derived": {"tools": [["-more", "More options"]]},
+    "props": "agent, tabs, tools[{id,label,kind,status}]"},
+  "copilot-studio.add-tool": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Add a tool dialog: search, filter chips, options list",
+    "implicit": {"tool-search": "Search", "cancel": "Cancel"},
+    "defaults": {"filters": [{"id": "flt-all", "label": "All"}, {"id": "flt-connector", "label": "Connector"}, {"id": "flt-workflow", "label": "Workflows"}, {"id": "flt-prompt", "label": "Prompt"}]},
+    "props": "filters, options[{id,label,desc}], buttons"},
+  "copilot-studio.tool-config": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Tool configuration: Details, Inputs (Fill using per input), Completion, Save",
+    "implicit": {"sec-details": "Details", "sec-inputs": "Inputs", "sec-completion": "Completion", "save": "Save"},
+    "props": "tool, details[{id,label,value,type}], inputs[{id,label,fill,value}], completion[{id,label,value}]"},
+  "copilot-studio.test": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Agent page with the Test pane: chat, activity, connection card, Manage connections",
+    "implicit": {"test-prompt": "Type your message", "test-send": "Send", "test-more": "More options", "test-new": "Start new test session", "test": "Test", "publish": "Publish", "settings": "Settings", "more": "More options", "edit-details": "Edit", "add-knowledge": "Add knowledge", "add-tool": "Add tool"},
+    "defaults": {"tabs": [{"id": "tab-overview", "label": "Overview"}, {"id": "tab-knowledge", "label": "Knowledge"}, {"id": "tab-tools", "label": "Tools"}, {"id": "tab-topics", "label": "Topics"}, {"id": "tab-activity", "label": "Activity"}, {"id": "tab-channels", "label": "Channels"}],
+                 "nav": [{"id": "nav-home", "label": "Home"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-workflows", "label": "Workflows"}, {"id": "nav-tools", "label": "Tools"}]},
+    "props": "agent, testTitle, tabs, fields, messages[{id,who,text,hidden,card}], activity[{id,label,hidden}]"},
+  "copilot-studio.channels": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Channels tab: channel tiles, Publish, side panel",
+    "implicit": {"publish": "Publish", "settings": "Settings", "more": "More options"},
+    "defaults": {"tabs": [{"id": "tab-overview", "label": "Overview"}, {"id": "tab-knowledge", "label": "Knowledge"}, {"id": "tab-tools", "label": "Tools"}, {"id": "tab-topics", "label": "Topics"}, {"id": "tab-activity", "label": "Activity"}, {"id": "tab-channels", "label": "Channels"}],
+                 "nav": [{"id": "nav-home", "label": "Home"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-workflows", "label": "Workflows"}, {"id": "nav-tools", "label": "Tools"}]},
+    "props": "agent, channels[{id,label,status}], panel{id,title,fields,buttons,hidden}"},
+  "flow.designer": {"app": "Workflow designer", "url": "copilotstudio.microsoft.com", "about": "Workflow designer: trigger and action cards, insert action, parameters panel",
+    "implicit": {"add-action": "Insert a new action", "save": "Save", "publish": "Publish", "run": "Run"},
+    "props": "app, title, status, cards[{id,label,kind,hidden}], panel{id,title,fields,buttons}"},
+  "excel.web": {"app": "Excel", "url": "excel.cloud.microsoft", "about": "Excel for the web: formula bar, grid, sheet tabs",
+    "implicit": {"formula": "Formula bar"},
+    "props": "file, columns[labels], rows[{id,cells,hidden}], sheets[{id,label}]"},
+  "outlook.web": {"app": "Outlook", "url": "outlook.cloud.microsoft", "about": "Outlook on the web: folders, message list, reading pane",
+    "implicit": {"new-mail": "New mail", "reading": "Reading pane"},
+    "defaults": {"folders": [{"id": "fld-inbox", "label": "Inbox"}, {"id": "fld-sent", "label": "Sent Items"}]},
+    "props": "folders, mail[{id,from,subject,preview,hidden}], reading{subject,from,body}"},
+  "teams.chat": {"app": "Teams", "url": "teams.cloud.microsoft", "about": "Teams chat: chat list, conversation with cards, compose box",
+    "implicit": {"compose": "Type a message", "send": "Send"},
+    "props": "chats[{id,label}], messages[{id,who,text,hidden,card{id,title,text,buttons}}]"},
+  "azure.home": {"app": "Microsoft Azure", "url": "portal.azure.com", "about": "Azure portal home: search, Azure services, recent resources",
+    "implicit": {"search": "Search", "create-resource": "Create a resource"},
+    "props": "services[{id,label}], recent[{id,label,kind}]"},
+  "azure.create": {"app": "Microsoft Azure", "url": "portal.azure.com", "about": "Create wizard: tabs with fields, Review + create, Create, validation banner",
+    "implicit": {"review-create": "Review + create", "previous": "Previous", "next": "Next", "create": "Create", "validation": "Validation passed"},
+    "props": "breadcrumb, title, tabs[{id,label,note,fields,buttons,table}] (a tab with id 'tab-review' lists every value set)"},
+  "azure.blade": {"app": "Microsoft Azure", "url": "portal.azure.com", "about": "Resource blade: menu, command bar, essentials, table, side panel",
+    "props": "title, kind, menu[{id,label}], commands[{id,label}], essentials[{label,value}], table{id,columns,rows}, panel{id,title,fields,buttons,hidden}, notice{id,text,hidden}"},
+  "azure.cloudshell": {"app": "Microsoft Azure", "url": "portal.azure.com", "about": "Azure portal with the Cloud Shell pane",
+    "implicit": {"shell-input": "Cloud Shell prompt"},
+    "props": "shell (Bash or PowerShell), lines[{id,text,kind,hidden}]"},
+  "vscode.editor": {"app": "Visual Studio Code", "url": "", "about": "Editor: explorer, code lines, optional Copilot Chat panel",
+    "implicit": {"chat-prompt": "Ask Copilot", "chat-send": "Send"},
+    "props": "files[{id,label}], open, code[{id,text}], chat{messages}"},
+  "github.repo": {"app": "GitHub", "url": "github.com", "about": "Repository: tabs, files, Add file, or Settings with a side nav and form",
+    "implicit": {"tab-code": "Code", "tab-issues": "Issues", "tab-pulls": "Pull requests", "tab-actions": "Actions", "tab-settings": "Settings", "add-file": "Add file", "code-btn": "Code"},
+    "props": "repo, view (code|settings), files[{id,label,msg}], nav[{id,label}], fields, buttons"},
+  "github.actions": {"app": "GitHub", "url": "github.com", "about": "Actions: workflows, runs, jobs and steps",
+    "implicit": {"tab-code": "Code", "tab-actions": "Actions", "run-workflow": "Run workflow"},
+    "props": "repo, workflows[{id,label}], runs[{id,label,status,hidden}], jobs[{id,label,status,hidden,steps}]"},
+  "github.copilot-chat": {"app": "GitHub Copilot", "url": "github.com/copilot", "about": "Copilot Chat: context chips, conversation, prompt",
+    "implicit": {"prompt": "Ask Copilot", "send": "Send"},
+    "props": "context[{id,label}], messages"},
+  "generic.window": {"app": "Application", "url": "", "about": "Any other app: title, fields, buttons, table, list, messages",
+    "props": "app, title, nav, fields, buttons, table, list[{id,label}], messages"}
+}/*END-REGISTRY*/;
+
+(function () {
+  "use strict";
+  var R = LW_REGISTRY;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c]; }); }
+  function hid(o) { return o && o.hidden ? " lw-hidden" : ""; }
+  // a targetable element: stable data-id and data-label, never focusable (the stage is one picture for assistive tech)
+  function t(id, label, cls, inner, tag) {
+    tag = tag || "span";
+    return "<" + tag + " class=\"lw-t " + (cls || "") + "\" data-id=\"" + esc(id) + "\" data-label=\"" + esc(label) + "\">" + (inner == null ? esc(label) : inner) + "</" + tag + ">";
+  }
+  function btn(b, extra) { return t(b.id, b.label, "lw-btn" + (b.kind === "primary" ? " lw-btn--primary" : "") + (extra || "") + hid(b)); }
+  function field(f) {
+    var type = f.type || "text", v = f.value == null ? "" : String(f.value);
+    var shown = v || (f.placeholder ? "" : "");
+    var inner = "<span class=\"lw-field-label\">" + esc(f.label) + (f.required ? " <b aria-hidden=\"true\">*</b>" : "") + "</span>" +
+      "<span class=\"lw-input lw-input--" + esc(type) + "\" data-placeholder=\"" + esc(f.placeholder || "") + "\">" + esc(shown) + "</span>" +
+      (f.fill ? "<span class=\"lw-fill\">Fill using: <b class=\"lw-fill-v\">" + esc(f.fill === "custom" ? "Custom value" : f.fill === "ai" ? "Dynamically fill with AI" : f.fill) + "</b></span>" : "") +
+      (f.help ? "<span class=\"lw-help\">" + esc(f.help) + "</span>" : "");
+    return "<div class=\"lw-t lw-field lw-field--" + esc(type) + hid(f) + "\" data-id=\"" + esc(f.id) + "\" data-label=\"" + esc(f.label) + "\" data-kind=\"field\">" + inner + "</div>";
+  }
+  function fields(list) { return (list || []).length ? "<div class=\"lw-form\">" + list.map(field).join("") + "</div>" : ""; }
+  function buttons(list) { return (list || []).length ? "<div class=\"lw-btnrow\">" + list.map(function (b) { return btn(b); }).join("") + "</div>" : ""; }
+  function table(tb) {
+    if (!tb) return "";
+    var head = (tb.columns || []).map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("");
+    var rows = (tb.rows || []).map(function (r) {
+      var cells = (r.cells || []).map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("");
+      return "<tr class=\"lw-t" + hid(r) + "\" data-id=\"" + esc(r.id) + "\" data-label=\"" + esc((r.cells || [""])[0]) + "\">" + cells + "</tr>";
+    }).join("");
+    return "<table class=\"lw-table\" data-id=\"" + esc(tb.id || "table") + "\"><thead><tr>" + head + "</tr></thead><tbody>" + rows + "</tbody></table>";
+  }
+  function list(items, cls) {
+    return (items || []).length ? "<ul class=\"lw-list " + (cls || "") + "\">" + items.map(function (i) {
+      return "<li class=\"lw-t" + hid(i) + "\" data-id=\"" + esc(i.id) + "\" data-label=\"" + esc(i.label) + "\"><b>" + esc(i.label) + "</b>" +
+        (i.desc ? "<span>" + esc(i.desc) + "</span>" : "") + (i.kind ? "<em>" + esc(i.kind) + "</em>" : "") + (i.status ? "<i class=\"lw-status\">" + esc(i.status) + "</i>" : "") + "</li>";
+    }).join("") + "</ul>" : "";
+  }
+  function card(c) {
+    if (!c) return "";
+    return "<div class=\"lw-card lw-t" + hid(c) + "\" data-id=\"" + esc(c.id) + "\" data-label=\"" + esc(c.title) + "\"><b>" + esc(c.title) + "</b>" +
+      (c.text ? "<p>" + esc(c.text) + "</p>" : "") + buttons(c.buttons) + "</div>";
+  }
+  function messages(ms) {
+    return "<div class=\"lw-msgs\">" + (ms || []).map(function (m) {
+      var who = m.who === "user" ? "user" : m.who === "system" ? "system" : "agent";
+      return "<div class=\"lw-msg lw-msg--" + who + " lw-t" + hid(m) + "\" data-id=\"" + esc(m.id) + "\" data-label=\"" + esc(m.text || (m.card && m.card.title) || "") + "\">" +
+        (m.text ? "<span class=\"lw-bubble\">" + esc(m.text) + "</span>" : "") + card(m.card) + "</div>";
+    }).join("") + "</div>";
+  }
+  function composer(id, label, sendId) {
+    return "<div class=\"lw-composer\">" + t(id, label, "lw-compose-input", "<span class=\"lw-input\" data-placeholder=\"" + esc(label) + "\"></span>") + t(sendId, "Send", "lw-btn lw-btn--primary lw-send") + "</div>";
+  }
+  function tabs(list, active, cls) {
+    return "<div class=\"lw-tabs " + (cls || "") + "\" role=\"presentation\">" + (list || []).map(function (tb, i) {
+      var on = active ? tb.id === active : i === 0;
+      return t(tb.id, tb.label, "lw-tab" + (on ? " is-active" : "") + hid(tb));
+    }).join("") + "</div>";
+  }
+  function nav(list, active) {
+    return "<nav class=\"lw-nav\" aria-hidden=\"true\">" + (list || []).map(function (n, i) {
+      return t(n.id, n.label, "lw-navitem" + ((active ? n.id === active : i === 0) ? " is-active" : "") + hid(n));
+    }).join("") + "</nav>";
+  }
+  function blocks(p) {
+    p = p || {};
+    return (p.note ? "<p class=\"lw-note\">" + esc(p.note) + "</p>" : "") + fields(p.fields) + table(p.table) + list(p.list) +
+      (p.messages ? messages(p.messages) : "") + buttons(p.buttons);
+  }
+  function panel(p) {
+    if (!p) return "";
+    return "<aside class=\"lw-panel lw-t" + (p.hidden ? " lw-hidden" : "") + "\" data-id=\"" + esc(p.id || "panel") + "\" data-label=\"" + esc(p.title || "") + "\">" +
+      "<h4>" + esc(p.title || "") + "</h4>" + blocks(p) + "</aside>";
+  }
+  function chrome(type, p, inner, opts) {
+    var reg = R[type] || {}; opts = opts || {};
+    var app = p.app || reg.app || "Application", url = p.url != null ? p.url : reg.url;
+    return "<div class=\"lw-app lw-app--" + esc(type.split(".")[0]) + "\">" +
+      "<div class=\"lw-browser\" aria-hidden=\"true\"><span class=\"lw-dots\"><i></i><i></i><i></i></span>" + (url ? "<span class=\"lw-url\">" + esc(url) + "</span>" : "") + "</div>" +
+      "<div class=\"lw-appbar\"><span class=\"lw-appmark\" aria-hidden=\"true\"></span><span class=\"lw-appname\">" + esc(app) + "</span>" +
+      (opts.center || "") + "<span class=\"lw-appbar-right\">" + (opts.right || "") + "</span></div>" +
+      "<div class=\"lw-body\">" + inner + "</div>" + (p.notice ? "<div class=\"lw-toast lw-t" + (p.notice.hidden ? " lw-hidden" : "") + "\" data-id=\"" + esc(p.notice.id || "notice") + "\" data-label=\"" + esc(p.notice.text) + "\">" + esc(p.notice.text) + "</div>" : "") + "</div>";
+  }
+  function d(type, key, p) { var r = R[type] || {}; return p[key] || (r.defaults && r.defaults[key]) || []; }
+
+  // Copilot Studio agent page (shared by overview, knowledge, tools, test, channels)
+  function csPage(type, p, view) {
+    var head = "<div class=\"lw-pagehead\"><h3>" + esc(p.agent || "Agent") + "</h3><span class=\"lw-grow\"></span>" +
+      (view !== "channels" ? t("test", "Test", "lw-btn") : "") + t("settings", "Settings", "lw-btn") + t("more", "More options", "lw-btn lw-icon", "…") +
+      t("publish", "Publish", "lw-btn lw-btn--primary") + "</div>";
+    var active = p.activeTab || {overview: "tab-overview", knowledge: "tab-knowledge", tools: "tab-tools", test: "tab-overview", channels: "tab-channels"}[view];
+    var body = "";
+    if (view === "overview" || view === "test") {
+      body = "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Details</h4>" + t("edit-details", "Edit", "lw-btn") + "</div>" + fields(p.fields) + "</section>" +
+        "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Knowledge</h4>" + t("add-knowledge", "Add knowledge", "lw-btn") + "</div>" + (list(p.knowledge) || "<p class=\"lw-empty\">No knowledge sources yet</p>") + "</section>" +
+        "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Tools</h4>" + t("add-tool", "Add tool", "lw-btn") + "</div>" + (list(p.tools) || "<p class=\"lw-empty\">No tools yet</p>") + "</section>";
+    } else if (view === "knowledge") {
+      body = "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Knowledge</h4>" + t("add-knowledge", "Add knowledge", "lw-btn lw-btn--primary") + "</div>" + (list(p.knowledge) || "<p class=\"lw-empty\">No knowledge sources yet</p>") + "</section>";
+    } else if (view === "tools") {
+      var rows = (p.tools || []).map(function (x) {
+        return "<li class=\"lw-t" + hid(x) + "\" data-id=\"" + esc(x.id) + "\" data-label=\"" + esc(x.label) + "\"><b>" + esc(x.label) + "</b>" + (x.kind ? "<em>" + esc(x.kind) + "</em>" : "") +
+          (x.status ? "<i class=\"lw-status\">" + esc(x.status) + "</i>" : "") + t(x.id + "-more", "More options", "lw-btn lw-icon", "…") + "</li>";
+      }).join("");
+      body = "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Tools</h4>" + t("add-tool", "Add a tool", "lw-btn lw-btn--primary") + "</div>" + (rows ? "<ul class=\"lw-list\">" + rows + "</ul>" : "<p class=\"lw-empty\">No tools yet</p>") + "</section>";
+    } else if (view === "channels") {
+      body = "<section class=\"lw-sec\"><h4>Channels</h4><div class=\"lw-tiles\">" + (p.channels || []).map(function (c) {
+        return t(c.id, c.label, "lw-tile" + hid(c), "<b>" + esc(c.label) + "</b>" + (c.status ? "<i class=\"lw-status\">" + esc(c.status) + "</i>" : ""));
+      }).join("") + "</div></section>";
+    }
+    var test = "";
+    if (view === "test") {
+      test = "<aside class=\"lw-testpane\"><div class=\"lw-sechead\"><h4>" + esc(p.testTitle || "Test your agent") + "</h4>" + t("test-new", "Start new test session", "lw-btn lw-icon", "↻") + t("test-more", "More options", "lw-btn lw-icon", "…") + "</div>" +
+        messages(p.messages) + ((p.activity || []).length ? "<div class=\"lw-activity\"><h5>Activity</h5>" + list(p.activity, "lw-steps") + "</div>" : "") +
+        composer("test-prompt", "Type your message", "test-send") + "</aside>";
+    }
+    var main = "<div class=\"lw-main\">" + head + tabs(d(type, "tabs", p), active, "lw-pagetabs") + "<div class=\"lw-scroll\">" + body + "</div></div>";
+    return chrome(type, p, nav(d(type, "nav", p), "nav-agents") + main + test + panel(p.panel), {});
+  }
+
+  var RENDER = {
+    "m365-copilot.chat": function (type, p) {
+      var agents = "<div class=\"lw-side\"><div class=\"lw-sechead\"><h4>Agents</h4>" + t("new-agent", "New agent", "lw-btn") + "</div><ul class=\"lw-list lw-agents\">" +
+        (p.agents || []).map(function (a) {
+          return "<li class=\"lw-t" + hid(a) + "\" data-id=\"" + esc(a.id) + "\" data-label=\"" + esc(a.label) + "\"><span class=\"lw-avatar\" aria-hidden=\"true\">" + esc((a.label || "?").charAt(0)) + "</span><b>" + esc(a.label) + "</b>" +
+            (a.desc ? "<span>" + esc(a.desc) + "</span>" : "") + t(a.id + "-more", "More options", "lw-btn lw-icon", "…") + "</li>";
+        }).join("") + "</ul></div>";
+      var main = "<div class=\"lw-main lw-chatmain\">" + messages(p.messages) + composer("prompt", "Message Copilot", "send") + "</div>";
+      return chrome(type, p, nav(d(type, "nav", p), "nav-agents") + agents + main);
+    },
+    "m365-copilot.agent-builder": function (type, p) {
+      var left = "<div class=\"lw-main\"><div class=\"lw-pagehead\"><h3>" + esc(p.agent || "New agent") + "</h3><span class=\"lw-grow\"></span>" + t("more", "More options", "lw-btn lw-icon", "…") + t("create", p.createLabel || "Create", "lw-btn lw-btn--primary") + "</div>" +
+        tabs([{id: "tab-describe", label: "Describe"}, {id: "tab-configure", label: "Configure"}], p.tab || "tab-configure") + "<div class=\"lw-scroll\">" + fields(p.fields) +
+        ((p.knowledge || []).length ? "<section class=\"lw-sec\"><h4>Knowledge</h4>" + list(p.knowledge) + "</section>" : "") + "</div></div>";
+      var right = "<aside class=\"lw-testpane\"><div class=\"lw-sechead\"><h4>Preview</h4></div>" + messages(p.messages) + composer("prompt", "Ask a question", "send") + "</aside>";
+      return chrome(type, p, left + right);
+    },
+    "copilot-studio.overview": function (type, p) { return csPage(type, p, "overview"); },
+    "copilot-studio.knowledge": function (type, p) { return csPage(type, p, "knowledge"); },
+    "copilot-studio.tools": function (type, p) { return csPage(type, p, "tools"); },
+    "copilot-studio.test": function (type, p) { return csPage(type, p, "test"); },
+    "copilot-studio.channels": function (type, p) { return csPage(type, p, "channels"); },
+    "copilot-studio.add-tool": function (type, p) {
+      var modal = "<div class=\"lw-modal\"><div class=\"lw-sechead\"><h3>" + esc(p.title || "Add a tool") + "</h3></div>" +
+        t("tool-search", "Search", "lw-search", "<span class=\"lw-input\" data-placeholder=\"Search\"></span>") +
+        "<div class=\"lw-chips\">" + d(type, "filters", p).map(function (f, i) { return t(f.id, f.label, "lw-chip" + (i === 0 ? " is-active" : "")); }).join("") + "</div>" +
+        list(p.options, "lw-options") + "<div class=\"lw-btnrow\">" + t("cancel", "Cancel", "lw-btn") + (p.buttons || []).map(function (b) { return btn(b); }).join("") + "</div></div>";
+      return chrome(type, p, "<div class=\"lw-dim\"></div>" + modal);
+    },
+    "copilot-studio.tool-config": function (type, p) {
+      var inputs = (p.inputs || []).map(function (i) { return field({id: i.id, label: i.label, value: i.value, type: i.type || "text", fill: i.fill || "ai", hidden: i.hidden, help: i.help}); }).join("");
+      var body = "<div class=\"lw-main\"><div class=\"lw-pagehead\"><h3>" + esc(p.tool || "Tool") + "</h3><span class=\"lw-grow\"></span>" + t("save", "Save", "lw-btn lw-btn--primary") + "</div><div class=\"lw-scroll\">" +
+        "<section class=\"lw-sec\">" + t("sec-details", "Details", "lw-sectitle", "<h4>Details</h4>", "div") + fields(p.details) + "</section>" +
+        "<section class=\"lw-sec\">" + t("sec-inputs", "Inputs", "lw-sectitle", "<h4>Inputs</h4>", "div") + (inputs ? "<div class=\"lw-form\">" + inputs + "</div>" : "<p class=\"lw-empty\">No inputs</p>") + "</section>" +
+        "<section class=\"lw-sec\">" + t("sec-completion", "Completion", "lw-sectitle", "<h4>Completion</h4>", "div") + fields(p.completion) + "</section></div></div>";
+      return chrome(type, p, body);
+    },
+    "flow.designer": function (type, p) {
+      var cards = (p.cards || []).map(function (c, i) {
+        return (i ? "<div class=\"lw-connector\" aria-hidden=\"true\"></div>" : "") +
+          t(c.id, c.label, "lw-flowcard lw-flowcard--" + esc(c.kind || "action") + hid(c), "<em>" + esc(c.kind === "trigger" ? "Trigger" : c.kind === "respond" ? "Response" : "Action") + "</em><b>" + esc(c.label) + "</b>", "div");
+      }).join("") + "<div class=\"lw-connector\" aria-hidden=\"true\"></div>" + t("add-action", "Insert a new action", "lw-addaction", "+");
+      var head = "<div class=\"lw-pagehead\"><h3>" + esc(p.title || "Workflow") + "</h3>" + (p.status ? "<i class=\"lw-status lw-t\" data-id=\"status\" data-label=\"" + esc(p.status) + "\">" + esc(p.status) + "</i>" : "") + "<span class=\"lw-grow\"></span>" +
+        t("run", "Run", "lw-btn") + t("save", "Save", "lw-btn") + t("publish", "Publish", "lw-btn lw-btn--primary") + "</div>";
+      return chrome(type, p, "<div class=\"lw-main\">" + head + "<div class=\"lw-canvas\">" + cards + "</div></div>" + panel(p.panel));
+    },
+    "excel.web": function (type, p) {
+      var cols = p.columns || [];
+      var head = "<tr><th></th>" + cols.map(function (c, i) { return "<th>" + String.fromCharCode(65 + i) + "</th>"; }).join("") + "</tr>";
+      var first = "<tr><th>1</th>" + cols.map(function (c) { return "<td class=\"lw-hdr\">" + esc(c) + "</td>"; }).join("") + "</tr>";
+      var rows = (p.rows || []).map(function (r, i) {
+        return "<tr class=\"lw-t" + hid(r) + "\" data-id=\"" + esc(r.id) + "\" data-label=\"" + esc((r.cells || [""])[0]) + "\"><th>" + (i + 2) + "</th>" + (r.cells || []).map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>";
+      }).join("");
+      var sheets = "<div class=\"lw-sheets\">" + (p.sheets || [{id: "sheet-1", label: "Sheet1"}]).map(function (s, i) { return t(s.id, s.label, "lw-sheet" + (i === 0 ? " is-active" : "")); }).join("") + "</div>";
+      return chrome(type, p, "<div class=\"lw-main\"><div class=\"lw-pagehead\"><h3>" + esc(p.file || "Workbook.xlsx") + "</h3></div>" +
+        t("formula", "Formula bar", "lw-formula", "<em>fx</em><span class=\"lw-input\"></span>", "div") + "<div class=\"lw-scroll\"><table class=\"lw-grid\">" + head + first + rows + "</table></div>" + sheets + "</div>");
+    },
+    "outlook.web": function (type, p) {
+      var folders = "<div class=\"lw-side lw-side--narrow\">" + t("new-mail", "New mail", "lw-btn lw-btn--primary") + "<ul class=\"lw-list\">" + d(type, "folders", p).map(function (f, i) { return "<li class=\"lw-t" + (i === 0 ? " is-active" : "") + "\" data-id=\"" + esc(f.id) + "\" data-label=\"" + esc(f.label) + "\"><b>" + esc(f.label) + "</b></li>"; }).join("") + "</ul></div>";
+      var mail = "<div class=\"lw-side\"><ul class=\"lw-list lw-mail\">" + (p.mail || []).map(function (m) {
+        return "<li class=\"lw-t" + hid(m) + "\" data-id=\"" + esc(m.id) + "\" data-label=\"" + esc(m.subject) + "\"><b>" + esc(m.from) + "</b><span>" + esc(m.subject) + "</span>" + (m.preview ? "<em>" + esc(m.preview) + "</em>" : "") + "</li>";
+      }).join("") + "</ul></div>";
+      var r = p.reading || {};
+      var read = "<div class=\"lw-main lw-t" + (r.hidden ? " lw-hidden" : "") + "\" data-id=\"reading\" data-label=\"Reading pane\"><div class=\"lw-reading\"><h3>" + esc(r.subject || "") + "</h3>" + (r.from ? "<p class=\"lw-muted\">" + esc(r.from) + "</p>" : "") + "<pre class=\"lw-body-text\">" + esc(r.body || "") + "</pre></div></div>";
+      return chrome(type, p, folders + mail + read);
+    },
+    "teams.chat": function (type, p) {
+      var chats = "<div class=\"lw-side\"><div class=\"lw-sechead\"><h4>Chat</h4></div>" + list(p.chats) + "</div>";
+      return chrome(type, p, nav([{id: "nav-activity", label: "Activity"}, {id: "nav-chat", label: "Chat"}, {id: "nav-teams", label: "Teams"}, {id: "nav-apps", label: "Apps"}], "nav-chat") + chats +
+        "<div class=\"lw-main lw-chatmain\"><div class=\"lw-pagehead\"><h3>" + esc(p.title || "Chat") + "</h3></div>" + messages(p.messages) + composer("compose", "Type a message", "send") + "</div>");
+    },
+    "azure.home": function (type, p) {
+      var search = t("search", "Search", "lw-search lw-search--top", "<span class=\"lw-input\" data-placeholder=\"Search resources, services, and docs\"></span>");
+      var svc = "<section class=\"lw-sec\"><h4>Azure services</h4><div class=\"lw-tiles\">" + t("create-resource", "Create a resource", "lw-tile", "<b>+</b><span>Create a resource</span>") +
+        (p.services || []).map(function (s) { return t(s.id, s.label, "lw-tile" + hid(s), "<span>" + esc(s.label) + "</span>"); }).join("") + "</div></section>";
+      var recent = (p.recent || []).length ? "<section class=\"lw-sec\"><h4>Resources</h4>" + list(p.recent) + "</section>" : "";
+      return chrome(type, p, "<div class=\"lw-main\"><div class=\"lw-scroll\">" + svc + recent + "</div></div>", {center: search});
+    },
+    "azure.create": function (type, p) {
+      var tb = p.tabs || [];
+      var panels = tb.map(function (x, i) {
+        var review = x.id === "tab-review";
+        return "<div class=\"lw-tabpanel" + (i === 0 ? " is-active" : "") + "\" data-panel=\"" + esc(x.id) + "\">" + (x.note ? "<p class=\"lw-note\">" + esc(x.note) + "</p>" : "") +
+          (review ? t("validation", "Validation passed", "lw-banner lw-hidden", "✓ Validation passed") + "<dl class=\"lw-summary\" data-summary=\"1\"></dl>" : "") +
+          fields(x.fields) + table(x.table) + buttons(x.buttons) + "</div>";
+      }).join("");
+      var foot = "<div class=\"lw-wizfoot\">" + t("previous", "Previous", "lw-btn") + t("next", "Next", "lw-btn") + t("review-create", "Review + create", "lw-btn lw-btn--primary") + t("create", "Create", "lw-btn lw-btn--primary lw-hidden") + "</div>";
+      var head = "<div class=\"lw-pagehead lw-pagehead--azure\"><div><p class=\"lw-crumb\">" + esc(p.breadcrumb || "Home") + "</p><h3>" + esc(p.title || "Create") + "</h3></div></div>";
+      return chrome(type, p, "<div class=\"lw-main\">" + head + tabs(tb, null, "lw-wiztabs") + "<div class=\"lw-scroll\">" + panels + "</div>" + foot + "</div>",
+        {center: "<span class=\"lw-search lw-search--top\"><span class=\"lw-input\" data-placeholder=\"Search resources, services, and docs\"></span></span>"});
+    },
+    "azure.blade": function (type, p) {
+      var menu = "<div class=\"lw-side lw-side--narrow lw-blademenu\"><ul class=\"lw-list\">" + (p.menu || []).map(function (m, i) {
+        return m.group ? "<li class=\"lw-group\">" + esc(m.group) + "</li>" : "<li class=\"lw-t" + (m.active ? " is-active" : "") + hid(m) + "\" data-id=\"" + esc(m.id) + "\" data-label=\"" + esc(m.label) + "\"><b>" + esc(m.label) + "</b></li>";
+      }).join("") + "</ul></div>";
+      var cmds = (p.commands || []).length ? "<div class=\"lw-cmdbar\">" + p.commands.map(function (c) { return btn(c); }).join("") + "</div>" : "";
+      var ess = (p.essentials || []).length ? "<dl class=\"lw-essentials\">" + p.essentials.map(function (e) { return "<div><dt>" + esc(e.label) + "</dt><dd>" + esc(e.value) + "</dd></div>"; }).join("") + "</dl>" : "";
+      var head = "<div class=\"lw-pagehead lw-pagehead--azure\"><div><p class=\"lw-crumb\">" + esc(p.breadcrumb || "Home") + "</p><h3>" + esc(p.title || "Resource") + "</h3><p class=\"lw-muted\">" + esc(p.kind || "") + "</p></div></div>";
+      return chrome(type, p, menu + "<div class=\"lw-main\">" + head + cmds + "<div class=\"lw-scroll\">" + ess + blocks({fields: p.fields, table: p.table, list: p.list}) + "</div></div>" + panel(p.panel),
+        {center: "<span class=\"lw-search lw-search--top\"><span class=\"lw-input\" data-placeholder=\"Search resources, services, and docs\"></span></span>"});
+    },
+    "azure.cloudshell": function (type, p) {
+      var lines = (p.lines || []).map(function (l) {
+        return "<div class=\"lw-t lw-line lw-line--" + esc(l.kind || "out") + hid(l) + "\" data-id=\"" + esc(l.id) + "\" data-label=\"" + esc(l.text) + "\">" + esc(l.text) + "</div>";
+      }).join("");
+      var shell = "<div class=\"lw-shell\"><div class=\"lw-shellhead\">" + esc(p.shell || "Bash") + "</div><div class=\"lw-shellbody\">" + lines +
+        t("shell-input", "Cloud Shell prompt", "lw-line lw-line--cmd lw-shellinput", "<span class=\"lw-prompt\">$</span><span class=\"lw-input\"></span>", "div") + "</div></div>";
+      return chrome(type, p, "<div class=\"lw-main\"><div class=\"lw-scroll\"><section class=\"lw-sec\"><h4>" + esc(p.title || "Azure portal") + "</h4>" + list(p.list) + "</section></div>" + shell + "</div>");
+    },
+    "vscode.editor": function (type, p) {
+      var files = "<div class=\"lw-side lw-side--narrow lw-explorer\"><h5>Explorer</h5>" + list(p.files) + "</div>";
+      var code = (p.code || []).map(function (c, i) {
+        return "<div class=\"lw-t lw-codeline" + hid(c) + "\" data-id=\"" + esc(c.id) + "\" data-label=\"" + esc(c.label || c.text) + "\"><em>" + (i + 1) + "</em><span class=\"lw-input\">" + esc(c.text) + "</span></div>";
+      }).join("");
+      var chat = p.chat ? "<aside class=\"lw-testpane\"><div class=\"lw-sechead\"><h4>Copilot Chat</h4></div>" + messages(p.chat.messages) + composer("chat-prompt", "Ask Copilot", "chat-send") + "</aside>" : "";
+      return chrome(type, p, files + "<div class=\"lw-main lw-editor\"><div class=\"lw-edtab\">" + esc(p.open || "file") + "</div><div class=\"lw-scroll lw-code\">" + code + "</div></div>" + chat);
+    },
+    "github.repo": function (type, p) {
+      var gtabs = [{id: "tab-code", label: "Code"}, {id: "tab-issues", label: "Issues"}, {id: "tab-pulls", label: "Pull requests"}, {id: "tab-actions", label: "Actions"}, {id: "tab-settings", label: "Settings"}];
+      var head = "<div class=\"lw-pagehead\"><h3>" + esc(p.repo || "owner/repository") + "</h3></div>" + tabs(gtabs, p.view === "settings" ? "tab-settings" : "tab-code", "lw-pagetabs");
+      var body;
+      if (p.view === "settings") {
+        body = "<div class=\"lw-split\">" + nav(p.nav || [], p.navActive) + "<div class=\"lw-scroll\"><section class=\"lw-sec\"><h4>" + esc(p.title || "Settings") + "</h4>" + blocks({note: p.note, fields: p.fields, buttons: p.buttons}) + "</section></div></div>";
+      } else {
+        body = "<div class=\"lw-scroll\"><div class=\"lw-btnrow\">" + t("add-file", "Add file", "lw-btn") + t("code-btn", "Code", "lw-btn lw-btn--primary") + "</div>" +
+          "<ul class=\"lw-list lw-files\">" + (p.files || []).map(function (f) { return "<li class=\"lw-t" + hid(f) + "\" data-id=\"" + esc(f.id) + "\" data-label=\"" + esc(f.label) + "\"><b>" + esc(f.label) + "</b><span>" + esc(f.msg || "") + "</span></li>"; }).join("") + "</ul>" + blocks({fields: p.fields, buttons: p.buttons}) + "</div>";
+      }
+      return chrome(type, p, "<div class=\"lw-main\">" + head + body + "</div>" + panel(p.panel));
+    },
+    "github.actions": function (type, p) {
+      var head = "<div class=\"lw-pagehead\"><h3>" + esc(p.repo || "owner/repository") + "</h3></div>" + tabs([{id: "tab-code", label: "Code"}, {id: "tab-actions", label: "Actions"}], "tab-actions", "lw-pagetabs");
+      var wf = "<div class=\"lw-side lw-side--narrow\"><h5>Workflows</h5>" + list(p.workflows) + "</div>";
+      var runs = "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Runs</h4>" + t("run-workflow", "Run workflow", "lw-btn lw-btn--primary") + "</div>" + list(p.runs) + "</section>";
+      var jobs = (p.jobs || []).map(function (j) {
+        return "<section class=\"lw-sec lw-t" + hid(j) + "\" data-id=\"" + esc(j.id) + "\" data-label=\"" + esc(j.label) + "\"><h4>" + esc(j.label) + " <i class=\"lw-status\">" + esc(j.status || "") + "</i></h4>" + list(j.steps, "lw-steps") + "</section>";
+      }).join("");
+      return chrome(type, p, wf + "<div class=\"lw-main\">" + head + "<div class=\"lw-scroll\">" + runs + jobs + "</div></div>");
+    },
+    "github.copilot-chat": function (type, p) {
+      var ctx = "<div class=\"lw-chips\">" + (p.context || []).map(function (c) { return t(c.id, c.label, "lw-chip" + hid(c)); }).join("") + "</div>";
+      return chrome(type, p, "<div class=\"lw-main lw-chatmain\">" + ctx + messages(p.messages) + composer("prompt", "Ask Copilot", "send") + "</div>");
+    },
+    "generic.window": function (type, p) {
+      return chrome(type, p, ((p.nav || []).length ? nav(p.nav) : "") + "<div class=\"lw-main\"><div class=\"lw-pagehead\"><h3>" + esc(p.title || "") + "</h3></div><div class=\"lw-scroll\">" + blocks(p) + "</div></div>" + panel(p.panel));
+    }
+  };
+
+  function render(scene) {
+    var fn = RENDER[scene.type];
+    if (!fn) return "<div class=\"lw-app\"><p class=\"lw-empty\">Unknown scene type " + esc(scene.type) + "</p></div>";
+    return fn(scene.type, scene.props || {});
+  }
+  var api = {render: render, registry: R, types: Object.keys(RENDER), esc: esc};
+  if (typeof window !== "undefined") window.LWScenes = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})();
+
+/* mtt-lab-walkthrough - presenter walkthrough engine and learner-guide behaviour.
+   Reads the lab data from <script type="application/json" id="lw-data">; no network, no external code. */
+(function () {
+  "use strict";
+  var doc = document, win = window;
+  var dataEl = doc.getElementById("lw-data");
+  if (!dataEl) return;
+  var D = JSON.parse(dataEl.textContent);
+  var STAGE_W = 1600, STAGE_H = 900;
+  // fixed presenter chrome (px): caption bar, control bar, outer padding and gaps
+  var LAYOUT = {caption: 124, controls: 56, pad: 12, gap: 8};
+  function $(s, r) { return (r || doc).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+  var reduce = false;
+  try { reduce = !!(win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { reduce = false; }
+
+  // ---------- layout: the stage always fits with the caption and controls visible ----------
+  function fit(vw, vh) {
+    var reserve = LAYOUT.caption + LAYOUT.controls + LAYOUT.pad * 2 + LAYOUT.gap * 2;
+    var s = Math.min((vw - LAYOUT.pad * 2) / STAGE_W, (vh - reserve) / STAGE_H);
+    s = Math.max(0.2, Math.floor(s * 1000) / 1000);
+    var w = Math.round(STAGE_W * s), h = Math.round(STAGE_H * s);
+    return {scale: s, stageW: w, stageH: h, total: h + reserve, controlsBottom: LAYOUT.pad + h + LAYOUT.gap + LAYOUT.caption + LAYOUT.gap + LAYOUT.controls};
+  }
+  var stage = $("#lw-stage"), box = $("#lw-stagebox"), host = $("#lw-scene"), cursor = $("#lw-cursor"), ring = $("#lw-ring");
+  var scale = 1;
+  function layout() {
+    if (!stage) return;
+    var f = fit(win.innerWidth || 1280, win.innerHeight || 720);
+    scale = f.scale;
+    stage.style.transform = "scale(" + f.scale + ")";
+    box.style.width = f.stageW + "px";
+    box.style.height = f.stageH + "px";
+  }
+
+  // ---------- state ----------
+  var steps = D.steps || [], scenes = D.scenes || {};
+  var idx = -1, shownScene = null, run = 0, auto = false, speed = 1, menus = [], completed = -1;
+  function wait(ms, token) {
+    return new Promise(function (res) {
+      if (token !== run || ms <= 0) return res();
+      setTimeout(res, ms / speed);
+    });
+  }
+  function find(id) {
+    var all = $$("[data-id]", stage);
+    for (var i = 0; i < all.length; i++) if (all[i].getAttribute("data-id") === id) return all[i];
+    return null;
+  }
+  function rectIn(el) {
+    var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    return {x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale};
+  }
+  var SCROLLERS = ".lw-scroll, .lw-panel, .lw-msgs, .lw-shellbody, .lw-canvas, .lw-activity, .lw-modal, .lw-testpane";
+  function ensureVisible(el) {
+    // bring the target into view inside every scrolling box that holds it (side panels with many fields included)
+    var sc = el.parentNode && el.parentNode.closest ? el.parentNode.closest(SCROLLERS) : null;
+    while (sc && sc !== stage) {
+      var er = el.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+      var top = (er.top - sr.top) / (scale || 1) + sc.scrollTop;
+      if (top < sc.scrollTop || top + el.offsetHeight > sc.scrollTop + sc.clientHeight) sc.scrollTop = Math.max(0, top - 40);
+      sc = sc.parentNode && sc.parentNode.closest ? sc.parentNode.closest(SCROLLERS) : null;
+    }
+  }
+  function showRing(el) {
+    if (!el) { ring.classList.remove("is-on"); ring.removeAttribute("data-target"); return; }
+    var r = rectIn(el);
+    ring.style.left = (r.x - 4) + "px"; ring.style.top = (r.y - 4) + "px";
+    ring.style.width = (r.w + 8) + "px"; ring.style.height = (r.h + 8) + "px";
+    ring.setAttribute("data-target", el.getAttribute("data-id") || "");
+    ring.classList.add("is-on");
+  }
+  function moveCursor(el, token, fast) {
+    var r = rectIn(el);
+    var x = r.x + Math.min(r.w * 0.5, 60), y = r.y + r.h * 0.55;
+    var cx = parseFloat(cursor.getAttribute("data-x") || "800"), cy = parseFloat(cursor.getAttribute("data-y") || "450");
+    var dist = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+    var ms = fast ? 0 : Math.max(250, Math.min(900, dist / 1.6));
+    cursor.style.transition = ms ? "transform " + Math.round(ms / speed) + "ms cubic-bezier(.3,.7,.3,1)" : "none";
+    cursor.style.transform = "translate(" + x + "px," + y + "px)";
+    cursor.setAttribute("data-x", x); cursor.setAttribute("data-y", y);
+    cursor.classList.add("is-on");
+    return wait(ms, token);
+  }
+  function ripple(token, fast) {
+    if (fast || reduce) return Promise.resolve();
+    var rp = doc.createElement("span");
+    rp.className = "lw-ripple";
+    rp.style.left = cursor.getAttribute("data-x") + "px"; rp.style.top = cursor.getAttribute("data-y") + "px";
+    stage.appendChild(rp);
+    setTimeout(function () { if (rp.parentNode) rp.parentNode.removeChild(rp); }, 650);
+    return wait(260, token);
+  }
+  function inputOf(el) { return el.querySelector(".lw-input") || el; }
+  function typeInto(el, text, token, fast) {
+    var inp = inputOf(el);
+    text = String(text == null ? "" : text);
+    if (fast || reduce || text.length > 160) { inp.textContent = text; return Promise.resolve(); }
+    inp.textContent = "";
+    inp.classList.add("is-typing");
+    var i = 0;
+    return new Promise(function (res) {
+      (function tick() {
+        if (token !== run) { inp.textContent = text; inp.classList.remove("is-typing"); return res(); }
+        i = Math.min(text.length, i + (text.length > 60 ? 3 : 1));
+        inp.textContent = text.slice(0, i);
+        if (i >= text.length) { inp.classList.remove("is-typing"); return res(); }
+        setTimeout(tick, 32 / speed);
+      })();
+    });
+  }
+  function activate(el) {
+    if (!el) return;
+    var group = el.parentNode;
+    if (group) Array.prototype.forEach.call(group.children, function (c) { c.classList.remove("is-active"); });
+    el.classList.add("is-active");
+    var id = el.getAttribute("data-id");
+    var panels = $$("[data-panel]", stage);
+    if (panels.some(function (p) { return p.getAttribute("data-panel") === id; })) {
+      panels.forEach(function (p) { p.classList.toggle("is-active", p.getAttribute("data-panel") === id); });
+      if (id === "tab-review") buildSummary();
+      var rc = find("review-create"), cr = find("create");
+      if (rc && cr) { rc.classList.toggle("lw-hidden", id === "tab-review"); cr.classList.toggle("lw-hidden", id !== "tab-review"); }
+    }
+  }
+  function buildSummary() {
+    var dl = $("[data-summary]", stage);
+    if (!dl) return;
+    var html = "";
+    $$("[data-kind=field]", stage).forEach(function (f) {
+      var v = (inputOf(f).textContent || "").trim();
+      if (v) html += "<div><dt>" + LWScenes.esc(f.getAttribute("data-label")) + "</dt><dd>" + LWScenes.esc(v) + "</dd></div>";
+    });
+    dl.innerHTML = html;
+  }
+  function closeMenus() { menus.forEach(function (m) { if (m.parentNode) m.parentNode.removeChild(m); }); menus = []; }
+  function openMenu(anchor, menu) {
+    closeMenus();
+    var m = doc.createElement("div");
+    m.className = "lw-menu";
+    m.setAttribute("data-anchor", anchor.getAttribute("data-id"));
+    m.setAttribute("data-id", menu.id || (anchor.getAttribute("data-id") + "-menu"));
+    m.innerHTML = (menu.items || []).map(function (it) {
+      return "<span class=\"lw-t lw-menuitem\" data-id=\"" + LWScenes.esc(it.id) + "\" data-label=\"" + LWScenes.esc(it.label) + "\">" + LWScenes.esc(it.label) + "</span>";
+    }).join("");
+    stage.appendChild(m);
+    // anchored to the element the cursor clicked: right edge aligned, just below it (above if no room)
+    var r = rectIn(anchor), w = Math.max(220, m.offsetWidth || 0), h = m.offsetHeight || (menu.items || []).length * 44;
+    var left = Math.max(8, Math.min(STAGE_W - w - 8, r.x + r.w - w));
+    var top = r.y + r.h + 6;
+    if (top + h > STAGE_H - 8) top = Math.max(8, r.y - h - 6);
+    m.style.left = left + "px"; m.style.top = top + "px"; m.style.minWidth = w + "px";
+    menus.push(m);
+  }
+  function effects(st) {
+    (st.reveal || []).forEach(function (id) {
+      var e = find(id);
+      if (!e) return;
+      e.classList.remove("lw-hidden");
+      // a chat message appears in time order: after what was said before it
+      if (e.classList.contains("lw-msg") && e.parentNode) { e.parentNode.appendChild(e); e.parentNode.scrollTop = e.parentNode.scrollHeight; }
+    });
+    (st.hide || []).forEach(function (id) { var e = find(id); if (e) e.classList.add("lw-hidden"); });
+    if (st.activate) activate(find(st.activate));
+    var set = st.set || {};
+    Object.keys(set).forEach(function (id) { var e = find(id); if (e) inputOf(e).textContent = set[id]; });
+  }
+  function fieldByLabel(label) {
+    var all = $$("[data-kind=field]", stage);
+    for (var i = 0; i < all.length; i++) if (all[i].getAttribute("data-label") === label) return all[i];
+    return null;
+  }
+  function addBubble(pane, who, text, id) {
+    var list = pane ? $(".lw-msgs", pane) : $(".lw-msgs", stage);
+    if (!list) return null;
+    var b = doc.createElement("div");
+    b.className = "lw-msg lw-msg--" + who + " lw-t";
+    b.setAttribute("data-id", id); b.setAttribute("data-label", text);
+    var sp = doc.createElement("span"); sp.className = "lw-bubble"; sp.textContent = text;
+    b.appendChild(sp); list.appendChild(b);
+    list.scrollTop = list.scrollHeight;
+    return b;
+  }
+
+  // ---------- one step: animated, or instant when replaying earlier steps ----------
+  function apply(st, token, fast) {
+    // every continuation re-checks the run token, so a superseded step can never write into a newer scene
+    var live = function (fn) { return function (v) { return token === run ? fn(v) : undefined; }; };
+    var el = st.target ? find(st.target) : null;
+    if (st.target && !(st.menuItem) ) closeMenus();
+    var chain = Promise.resolve();
+    if (el) ensureVisible(el);
+    var a = st.action;
+    if (a === "fill") {
+      (st.fields || []).forEach(function (f) {
+        chain = chain.then(live(function () {
+          var fe = fieldByLabel(f.label);
+          if (!fe) return;
+          var panel = fe.closest ? fe.closest("[data-panel]") : null;
+          if (panel && !panel.classList.contains("is-active")) activate(find(panel.getAttribute("data-panel")));
+          ensureVisible(fe);
+          if (!fast) showRing(fe);
+          return moveCursor(fe, token, fast).then(function () { return ripple(token, fast); }).then(function () {
+            var fv = fe.querySelector(".lw-fill-v");
+            if (fv && f.fill) fv.textContent = f.fill === "custom" ? "Custom value" : f.fill === "ai" ? "Dynamically fill with AI" : f.fill;
+            fe.classList.toggle("is-on", /^(yes|on)$/i.test(String(f.value)));
+            if (token !== run) return;
+            return typeInto(fe, f.value, token, fast);
+          });
+        }));
+      });
+      return chain.then(live(function () { effects(st); }));
+    }
+    if (a === "chat") {
+      var pane = el ? (el.closest(".lw-testpane") || el.closest(".lw-main")) : null;
+      chain = chain.then(live(function () { return el ? moveCursor(el, token, fast) : null; }))
+        .then(live(function () { if (!fast) showRing(el); return el ? typeInto(el, st.text, token, fast) : null; }))
+        .then(live(function () { var s = pane ? $(".lw-send", pane) : null; return s ? moveCursor(s, token, fast).then(function () { return ripple(token, fast); }) : null; }))
+        .then(live(function () { if (el) inputOf(el).textContent = ""; addBubble(pane, "user", st.text, st.id + "-ask"); return wait(fast ? 0 : 700, token); }))
+        .then(live(function () {
+          effects(st);
+          // a check result is shown as an observation ("Expected: ..."), never as words put in the agent's mouth
+          var b = st.expected ? addBubble(pane, "system", "Expected: " + st.expected, st.id + "-reply") : (st.reply ? addBubble(pane, "agent", st.reply, st.id + "-reply") : null);
+          if (b && !fast) showRing(b);
+        }));
+      return chain;
+    }
+    if (!el) { effects(st); return chain; }
+    if (a === "show") { return chain.then(live(function () { effects(st); })); }
+    chain = chain.then(live(function () { return moveCursor(el, token, fast); }));
+    if (a === "point") return chain.then(live(function () { effects(st); }));
+    if (a === "type") return chain.then(live(function () { return ripple(token, fast); })).then(live(function () { return typeInto(el, st.text, token, fast); })).then(live(function () { effects(st); }));
+    // click and menu
+    return chain.then(live(function () { return ripple(token, fast); })).then(live(function () {
+      if (/\blw-(tab|navitem|chip|sheet)\b/.test(el.className)) activate(el);
+      if (st.target === "review-create" && find("tab-review")) { activate(find("tab-review")); var v = find("validation"); if (v) v.classList.remove("lw-hidden"); }
+      if (a === "menu" && st.menu) openMenu(el, st.menu); else if (st.menuItem) closeMenus();
+      effects(st);
+    }));
+  }
+
+  function renderScene(id) {
+    closeMenus();
+    var sc = scenes[id];
+    host.innerHTML = sc ? LWScenes.render(sc) : "";
+    stage.setAttribute("aria-label", "Simplified recreation, not a screenshot: " + (sc ? (sc.title || sc.type) : ""));
+    shownScene = id;
+  }
+  function caption(st, i) {
+    var ex = (D.exercises || []).filter(function (e) { return e.id === st.exercise; })[0];
+    $("#lw-cap-step").textContent = "Step " + (i + 1) + " of " + steps.length + (ex ? " · " + ex.label : "");
+    $("#lw-cap-title").textContent = st.caption || "";
+    var sub = st.sub || "";
+    if (st.expected) sub = (sub ? sub + " " : "") + "Expected: " + st.expected;
+    $("#lw-cap-sub").textContent = sub;
+    var cb = $("#lw-cap-copy");
+    if (st.copy) { cb.classList.remove("lw-hidden"); $("#lw-cap-copytext").textContent = st.copy; } else cb.classList.add("lw-hidden");
+    var jump = $("#lw-jump");
+    if (jump && ex) jump.value = ex.id;
+    $("#lw-back").disabled = i <= 0;
+    $("#lw-next").disabled = i >= steps.length - 1;
+  }
+  function goTo(i, opts) {
+    opts = opts || {};
+    if (!steps.length) return Promise.resolve();
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    run++;
+    var token = run, st = steps[i];
+    // step on from the live screen only when the previous step finished; an interrupted step is rebuilt instead
+    var forward = i === idx + 1 && completed === idx && shownScene === st.scene && !opts.replay;
+    var ready = Promise.resolve();
+    if (!forward) {
+      renderScene(st.scene);
+      // rebuild the screen state instantly, one earlier step after another
+      steps.slice(0, i).forEach(function (prev) { if (prev.scene === st.scene) ready = ready.then(function () { return token === run ? apply(prev, token, true) : null; }); });
+    }
+    idx = i;
+    caption(st, i);
+    showRing(null);
+    completed = -1;
+    return ready.then(function () { return token === run ? apply(st, token, !!opts.fast) : null; }).then(function () {
+      if (token !== run) return;
+      completed = i;
+      var el = st.action === "chat" ? (find(st.id + "-reply") || find(st.id + "-ask")) : st.action === "fill" ? fieldByLabel(((st.fields || []).slice(-1)[0] || {}).label) : (st.target ? find(st.target) : null);
+      showRing(el);
+      if (auto) {
+        var dwell = 2200 + 30 * ((st.caption || "").length + (st.sub || "").length);
+        return wait(dwell, token).then(function () { if (token === run && auto && idx < steps.length - 1) goTo(idx + 1); else if (idx >= steps.length - 1) setAuto(false); });
+      }
+    });
+  }
+  function setAuto(on) {
+    auto = !!on;
+    var b = $("#lw-auto");
+    if (b) { b.setAttribute("aria-pressed", auto ? "true" : "false"); b.textContent = auto ? "Pause" : "Auto-play"; }
+    if (auto && body.classList.contains("mode-presenter")) goTo(idx < 0 ? 0 : idx, {replay: true});
+  }
+
+  // ---------- modes, deep links, keyboard ----------
+  var body = doc.body;
+  function setMode(mode, at) {
+    var pres = mode === "presenter";
+    body.classList.toggle("mode-presenter", pres);
+    body.classList.toggle("mode-guide", !pres);
+    $$("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false"); });
+    if (pres) {
+      layout();
+      var start = 0;
+      if (at) {
+        var ex = (D.exercises || []).filter(function (e) { return e.id === at; })[0];
+        if (ex) start = ex.first; else steps.forEach(function (s, k) { if (s.id === at) start = k; });
+      } else if (idx >= 0) start = idx;
+      goTo(start, {replay: true});
+      var n = $("#lw-next"); if (n) try { n.focus({preventScroll: true}); } catch (e) { n.focus(); }
+    } else {
+      run++; setAuto(false);
+      if (at) { var t = doc.getElementById(at); if (t && t.scrollIntoView) t.scrollIntoView(); }
+    }
+  }
+  function fromHash() {
+    var h = (win.location.hash || "").replace(/^#/, "");
+    var m = h.match(/^(walkthrough|guide)(?:=([\w-]+))?$/);
+    if (m) setMode(m[1] === "walkthrough" ? "presenter" : "guide", m[2]);
+    else if (!body.classList.contains("mode-presenter")) setMode("guide");
+  }
+  function fullscreen() {
+    var el = $("#lw-presenter");
+    try {
+      if (doc.fullscreenElement) doc.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen();
+    } catch (e) { /* not available */ }
+  }
+  doc.addEventListener("keydown", function (e) {
+    if (!body.classList.contains("mode-presenter")) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
+    var k = e.key;
+    if (k === "ArrowRight" || k === " " || k === "Spacebar" || k === "PageDown") { e.preventDefault(); if (idx < steps.length - 1) goTo(idx + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); if (idx > 0) goTo(idx - 1); }
+    else if (k === "r" || k === "R") { e.preventDefault(); goTo(idx, {replay: true}); }
+    else if (k === "a" || k === "A") { e.preventDefault(); setAuto(!auto); }
+    else if (k === "f" || k === "F") { e.preventDefault(); fullscreen(); }
+    else if (k === "Home") { e.preventDefault(); goTo(0); }
+    else if (k === "End") { e.preventDefault(); goTo(steps.length - 1); }
+  });
+  function on(id, ev, fn) { var el = doc.getElementById(id); if (el) el.addEventListener(ev, fn); }
+  on("lw-next", "click", function () { if (idx < steps.length - 1) goTo(idx + 1); });
+  on("lw-back", "click", function () { if (idx > 0) goTo(idx - 1); });
+  on("lw-replay", "click", function () { goTo(idx, {replay: true}); });
+  on("lw-auto", "click", function () { setAuto(!auto); });
+  on("lw-full", "click", fullscreen);
+  on("lw-speed", "change", function (e) { speed = parseFloat(e.target.value) || 1; });
+  on("lw-jump", "change", function (e) { var ex = (D.exercises || []).filter(function (x) { return x.id === e.target.value; })[0]; if (ex) goTo(ex.first, {replay: true}); });
+  $$("[data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var mode = b.getAttribute("data-mode");
+      var target = mode === "presenter" ? "#walkthrough" : "#guide";
+      if (win.history && win.history.replaceState) win.history.replaceState(null, "", target);
+      setMode(mode);
+    });
+  });
+  win.addEventListener("hashchange", fromHash);
+  win.addEventListener("resize", layout);
+  doc.addEventListener("fullscreenchange", function () { body.classList.toggle("is-fullscreen", !!doc.fullscreenElement); layout(); });
+
+  // ---------- learner guide: progress by stable step id + versioned key, copy buttons ----------
+  var KEY = D.storageKey;
+  function load() { try { var v = JSON.parse(win.localStorage.getItem(KEY) || "{}"); return v && v.done ? v.done : {}; } catch (e) { return {}; } }
+  function save(done) { try { win.localStorage.setItem(KEY, JSON.stringify({v: D.lab.version, done: done})); } catch (e) { /* storage blocked */ } }
+  var boxes = $$("input[type=checkbox][data-step]");
+  function progress() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    var bar = $("#lw-progress"), txt = $("#lw-progress-text");
+    if (bar) { bar.value = n; bar.max = boxes.length || 1; }
+    if (txt) txt.textContent = n + " of " + boxes.length + " steps done";
+  }
+  var done = load();
+  boxes.forEach(function (b) {
+    b.checked = !!done[b.getAttribute("data-step")];
+    b.addEventListener("change", function () {
+      var id = b.getAttribute("data-step");
+      if (b.checked) done[id] = 1; else delete done[id];
+      save(done); progress();
+    });
+  });
+  on("lw-reset", "click", function () { done = {}; save(done); boxes.forEach(function (b) { b.checked = false; }); progress(); });
+  progress();
+  function say(msg) { var sr = $("#lw-sr"); if (sr) { sr.textContent = ""; setTimeout(function () { sr.textContent = msg; }, 30); } }
+  function copyText(text) {
+    function fallback() {
+      var ta = doc.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.className = "lw-offscreen";
+      body.appendChild(ta); ta.select(); var ok = false; try { ok = doc.execCommand("copy"); } catch (e) { ok = false; } body.removeChild(ta); return ok;
+    }
+    if (win.navigator && win.navigator.clipboard && win.navigator.clipboard.writeText) {
+      return win.navigator.clipboard.writeText(text).then(function () { return true; }, fallback);
+    }
+    return Promise.resolve(fallback());
+  }
+  doc.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("button[data-copy]") : null;
+    if (!b) return;
+    var src = doc.getElementById(b.getAttribute("data-copy"));
+    if (!src) return;
+    Promise.resolve(copyText(src.textContent)).then(function (ok) { say(ok ? "Copied to the clipboard" : "Copy failed: select the text and copy it"); });
+  });
+
+  win.LWPlayer = {fit: fit, goTo: goTo, setMode: setMode, state: function () { return {idx: idx, scene: shownScene, auto: auto, steps: steps.length}; }, find: find, LAYOUT: LAYOUT};
+  layout();
+  fromHash();
+})();
+</script>
+</body>
+</html>
